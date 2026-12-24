@@ -1,4 +1,6 @@
 @import UIKit;
+extern void SDL_StopTextInput(void);
+extern void SDL_StartTextInput(void);
 
 static NSString *DSPath(NSString *file) {
     return [[NSHomeDirectory() stringByAppendingPathComponent:@"Library"] stringByAppendingPathComponent:file];
@@ -18,6 +20,61 @@ static UIColor *rose(void) { return [UIColor colorWithRed:1 green:.68 blue:.76 a
 
 @implementation DSShelf
 static DSShelf *shelf;
+static UIButton *typingControl;
+static BOOL keyboardHidden;
+
++ (void)updateTypingControl:(BOOL)hidden {
+    keyboardHidden=hidden;
+    [typingControl setTitle:(hidden ? @" Clavier" : @" Masquer") forState:UIControlStateNormal];
+    [typingControl setImage:[UIImage systemImageNamed:(hidden ? @"keyboard" : @"keyboard.chevron.compact.down")] forState:UIControlStateNormal];
+    typingControl.accessibilityLabel=hidden ? @"Afficher le clavier" : @"Masquer le clavier";
+}
++ (void)toggleTyping {
+    if (keyboardHidden) {
+        // SDL can still consider text input active after iOS dismisses the keyboard.
+        SDL_StopTextInput();
+        SDL_StartTextInput();
+        [self updateTypingControl:NO];
+    } else {
+        [self updateTypingControl:YES];
+        SDL_StopTextInput();
+        [typingControl.window endEditing:YES];
+    }
+}
++ (void)keyboardChanged:(NSNotification *)event {
+    [self updateTypingControl:[event.name isEqualToString:UIKeyboardWillHideNotification]];
+}
++ (void)endTyping {
+    [NSNotificationCenter.defaultCenter removeObserver:self name:UIKeyboardWillHideNotification object:nil];
+    [NSNotificationCenter.defaultCenter removeObserver:self name:UIKeyboardWillShowNotification object:nil];
+    [typingControl removeFromSuperview];
+    typingControl=nil;
+}
++ (void)beginTyping {
+    [self endTyping];
+    UIWindow *host=UIApplication.sharedApplication.keyWindow;
+    if (!host) for (UIWindow *w in UIApplication.sharedApplication.windows) {
+        if (!w.hidden && w.windowLevel==UIWindowLevelNormal) {host=w; break;}
+    }
+    if (!host) return;
+    typingControl=[UIButton buttonWithType:UIButtonTypeSystem];
+    typingControl.backgroundColor=[ink() colorWithAlphaComponent:.94];
+    typingControl.tintColor=rose();
+    typingControl.layer.cornerRadius=16;
+    typingControl.titleLabel.font=[UIFont boldSystemFontOfSize:15];
+    typingControl.translatesAutoresizingMaskIntoConstraints=NO;
+    [typingControl addTarget:self action:@selector(toggleTyping) forControlEvents:UIControlEventTouchUpInside];
+    [host addSubview:typingControl];
+    [NSLayoutConstraint activateConstraints:@[
+        [typingControl.topAnchor constraintEqualToAnchor:host.safeAreaLayoutGuide.topAnchor constant:6],
+        [typingControl.trailingAnchor constraintEqualToAnchor:host.safeAreaLayoutGuide.trailingAnchor constant:-8],
+        [typingControl.widthAnchor constraintEqualToConstant:122],
+        [typingControl.heightAnchor constraintEqualToConstant:44]
+    ]];
+    [self updateTypingControl:NO];
+    for (NSString *name in @[UIKeyboardWillHideNotification,UIKeyboardWillShowNotification])
+        [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(keyboardChanged:) name:name object:nil];
+}
 
 + (void)nextAction {
     if (!shelf) {

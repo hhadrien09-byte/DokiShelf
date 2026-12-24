@@ -52,6 +52,8 @@ jobs:
       - name: Install on simulator
         timeout-minutes: 3
         run: |
+          # Sim-only fixture, outside the already packaged device IPA.
+          sed -i '' "s/^    chosen = shelf.choose()/    chosen = os.path.expanduser(u'~\\/Library\\/Fixture') if os.environ.get('DS_TEST') else shelf.choose()/" sim/DokiShelf.app/base/main.py
           for retry in {1..10}; do
             sleep 7
             if xcrun simctl install "$device" sim/DokiShelf.app; then exit 0; fi
@@ -66,6 +68,42 @@ jobs:
           data=$(xcrun simctl get_app_container "$device" com.dokishelf.player data)
           xcrun simctl io "$device" screenshot home.png
           test -f "$data/Library/shelf.json"
+      - name: Test keyboard dismissal on a native RenPy input
+        timeout-minutes: 3
+        run: |
+          data=$(xcrun simctl get_app_container "$device" com.dokishelf.player data)
+          xcrun simctl terminate "$device" com.dokishelf.player
+          mkdir -p "$data/Library/Fixture/game"
+          cat > "$data/Library/Fixture/game/script.rpy" <<'EOF'
+          define config.screen_width = 1280
+          define config.screen_height = 720
+          init python:
+              def ds_test_hide():
+                  from pyobjus import autoclass
+                  autoclass("DSShelf").toggleTyping()
+                  open(config.basedir + "/hidden", "w").close()
+          screen name_check():
+              add Solid("#302838")
+              vbox:
+                  align (0.5, 0.5)
+                  spacing 40
+                  text "Pseudo" size 40
+                  input default "Doki" length 12
+                  textbutton "Continuer" action Return()
+              timer 6.0 action Function(ds_test_hide)
+          label main_menu:
+              call screen name_check
+              return
+          EOF
+          SIMCTL_CHILD_DS_TEST=1 xcrun simctl launch --stdout="$PWD/game.txt" --stderr="$PWD/engine.txt" "$device" com.dokishelf.player
+          for attempt in {1..30}; do
+            test ! -f "$data/Library/Fixture/hidden" || break
+            sleep 2
+          done
+          sleep 3
+          xcrun simctl io "$device" screenshot keyboard.png
+          cat engine.txt game.txt | tail -50 || true
+          test -f "$data/Library/Fixture/hidden"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -74,4 +112,7 @@ jobs:
             home.png
             errors.txt
             launch.txt
+            keyboard.png
+            game.txt
+            engine.txt
 

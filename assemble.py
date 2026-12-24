@@ -37,7 +37,7 @@ log=project/'Log.m'
 log.write_bytes(log.read_bytes()+b'\n'+(here/'Shelf.m').read_bytes())
 info=project/'Info.plist'
 values=plistlib.loads(info.read_bytes())
-values.update(CFBundleDisplayName='DokiShelf',CFBundleShortVersionString='0.1.0',CFBundleVersion='1',UIFileSharingEnabled=True,LSSupportsOpeningDocumentsInPlace=True)
+values.update(CFBundleDisplayName='DokiShelf',CFBundleShortVersionString='0.1.1',CFBundleVersion='2',UIFileSharingEnabled=True,LSSupportsOpeningDocumentsInPlace=True)
 info.write_bytes(plistlib.dumps(values))
 icons=project/'Media.xcassets/AppIcon.appiconset'
 data=json.loads((icons/'Contents.json').read_text())
@@ -70,6 +70,17 @@ replace(main,'    if renpy.ios:', '''    if renpy.ios and "DOKISHELF_GAME" in os
         return os.path.join(os.path.expanduser(u"~"), u"Documents", u"Saves", os.path.basename(os.environ["DOKISHELF_GAME"]))
     if renpy.ios:''')
 replace(base/'renpy/bootstrap.py','        basedir = renpy_base\n','        basedir = renpy_base\n    if renpy.ios and "DOKISHELF_GAME" in os.environ:\n        basedir = os.environ["DOKISHELF_GAME"].decode("utf-8")\n')
+core=base/'renpy/display/core.py'
+# Open once per focus session. SDL reporting a dismissed keyboard isn't a new focus.
+replace(core,'            if not self.old_text_rect or not_shown:', '''            if not self.old_text_rect or (not_shown and not renpy.ios):''')
+replace(core,'                pygame.key.start_text_input() # @UndefinedVariable','''                pygame.key.start_text_input() # @UndefinedVariable
+                if renpy.ios:
+                    from pyobjus import autoclass
+                    autoclass("DSShelf").beginTyping()''')
+replace(core,'                pygame.key.stop_text_input() # @UndefinedVariable','''                if renpy.ios:
+                    from pyobjus import autoclass
+                    autoclass("DSShelf").endTyping()
+                pygame.key.stop_text_input() # @UndefinedVariable''')
 transform=base/'renpy/display/transform.py'
 with transform.open('a',encoding='utf8') as f:
     f.write("""
