@@ -1,0 +1,52 @@
+DokiShelf 4.6.0-beta.14 | Bêta locale non signée / Unsigned local beta
+Projet indépendant de fans, sans affiliation avec Team Salvato.
+Independent fan launcher, unaffiliated with Team Salvato.
+
+FRANÇAIS
+Première installation sous Windows x64
+Lance DokiShelf-Setup-4.6.0-beta.14-x64.exe. Python est inclus. Si WebView2
+manque, sa mise en place nécessite Internet. Les raccourcis sont créés
+sur le Bureau et dans Démarrer. Le jeu et les mods sont à ajouter séparément.
+
+Mise à jour
+Ferme les jeux et attends la fin des transferts. Copie Bibliotheque et
+%APPDATA%\RenPy sur un autre support.
+Les mises à jour automatiques sont activées par défaut. DokiShelf vérifie
+la signature du paquet et l’installe à la fermeture si le launcher est libre.
+Si tu désactives cette option dans Paramètres > Maintenance et mises à jour,
+la cloche te préviendra à chaque démarrage si une version est disponible.
+Canal officiel des mises à jour signées
+https://hhadrien09-byte.github.io/DokiShelf/updates/release.json
+Depuis la version 4.6, library.before-update.json conserve le dernier état
+avant mise à jour. Ce fichier ne contient pas les parties Ren’Py.
+
+Catalogue
+Dans les filtres avancés, choisis Disponibilité > À vérifier pour retrouver
+les fiches dont le lien manque ou ne répondait plus au dernier contrôle.
+Ouvre la fiche et clique sur Revérifier si le bouton apparaît.
+Une page accessible ne certifie ni le contenu ni la sécurité d’un mod.
+Un mod peut exécuter des programmes sur ton PC. Le mode hors ligne
+désactive les vérifications en ligne du lanceur.
+
+ENGLISH
+First installation on Windows x64
+Run DokiShelf-Setup-4.6.0-beta.14-x64.exe. Python is bundled. Installing
+WebView2 requires Internet access if missing. The installer creates
+Desktop and Start menu shortcuts. Add the base game and mods separately.
+
+Updates
+Close all games and let transfers finish. Back up Bibliotheque and
+%APPDATA%\RenPy on another device.
+Automatic updates are on by default. DokiShelf verifies the signed release
+and installs it on exit when idle. Turn off automatic installation under
+Settings > Maintenance and updates to get a reminder on each launch when
+an update is available. The official feed is hosted on GitHub Pages.
+Since 4.6, library.before-update.json holds the most recent pre-update
+library metadata. It does not contain Ren’Py saves.
+
+Catalog
+Under Advanced filters, select Availability > Check needed to find
+listings with missing or previously unavailable links. Open the listing
+and use Check again when available. A responding page does not guarantee
+a safe or working mod. Mods can run software on your PC. Offline mode
+disables online link checks in the launcher.

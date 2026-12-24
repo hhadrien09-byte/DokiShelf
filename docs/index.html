@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; img-src 'self' file: data:; style-src 'self' file:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DokiShelf — A Windows launcher for DDLC mods</title>
+<meta name="description" content="Explore 926 Doki Doki Literature Club mod listings and organize your collection with DokiShelf, an independent fan launcher for Windows.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="icons.js"></script><script defer src="app.js"></script></head>
+<body id="top">
+<a class="skip" href="#catalog">Skip to catalog</a>
+<header><div class="wrap bar">
+<a class="word" href="#top"><img src="mark.svg" width="38" height="38" alt="">DokiShelf</a>
+<nav aria-label="Main"><a href="#catalog">Discover</a><a href="#launcher">Launcher</a><a href="#changes">Changelog</a><a href="#faq">FAQ</a></nav>
+<a class="discord" href="https://discord.gg/T9FUtDyJav" target="_blank" rel="noopener"><svg width="21" height="18" viewBox="0 0 28 24" fill="currentColor" aria-hidden="true"><path d="M5 4Q8 2 11 2L12 4H16L17 2Q21 2 23 4Q27 10 27 18Q24 21 20 22L18 19L21 17Q14 20 7 17L10 19L8 22Q4 21 1 18Q1 10 5 4ZM10 15A2.3 2.8 0 1 0 10 9A2.3 2.8 0 1 0 10 15M18 15A2.3 2.8 0 1 0 18 9A2.3 2.8 0 1 0 18 15" fill-rule="evenodd"/></svg>Join Discord</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div id="mosaic" aria-hidden="true"><img src="home.png" alt=""></div>
+<h1>Discover your next<br><em>DDLC mod</em></h1>
+<p class="intro">Explore 926 mods for Doki Doki Literature Club. Install, organize and play them with DokiShelf for Windows.</p>
+<div class="actions"><a class="primary" href="downloads/DokiShelf-Setup-4.6.0-beta.14-x64.exe" download><svg width="18" height="18" viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M0 2L8 1V9H0ZM10 1L19 0V9H10ZM0 11H8V18L0 17ZM10 11H19V19L10 18Z"/></svg>Download for Windows</a><a class="secondary" href="#catalog">Browse mods ↓</a></div>
+<p class="fine">4.6.0-beta.14 · x64 · Unsigned · <a href="#download">Other downloads</a></p>
+</div></section>
+<section class="wrap section" id="catalog">
+<div class="row"><h2>Discover mods</h2><div class="shelf-tools"><button id="saved" aria-pressed="false">Saved</button><span id="count" role="status">926 listings</span></div></div>
+<form id="filters" role="search">
+<label class="search"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input aria-label="Search mods or creators" type="search" id="q" placeholder="Search mods or creators…" autocomplete="off"></label>
+<select id="characters" aria-label="Character"><option value="">All characters</option></select>
+<select id="genres" aria-label="Genre"><option value="">All genres</option></select>
+<select id="status" aria-label="Release status"><option value="">All statuses</option></select>
+<button id="more" type="button" aria-expanded="false" aria-controls="extra"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7H7M12 7H22M2 17H13M18 17H22"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Filters</button>
+<div id="extra" hidden><select id="length" aria-label="Length"><option value="">Any length</option></select><select id="language" aria-label="Language"><option value="">All languages</option></select><select id="link" aria-label="PC link"><option value="">All link types</option></select><select id="sort" aria-label="Order"><option value="">Shelf picks</option><option value="az">Title A–Z</option><option value="za">Title Z–A</option></select></div>
+</form>
+<div id="results"></div><noscript>Enable JavaScript for the searchable offline catalog.</noscript>
+<div class="row pager"><p id="range"></p><button id="clear" hidden>Clear filters</button><button id="prev" aria-label="Previous page">Previous</button><button id="next" aria-label="Next page">Next</button></div>
+<p class="small">Listings may include mature themes. Check the creator’s content warnings before playing.</p>
+</section>
+<section class="feature" id="launcher"><div class="wrap split">
+<div><p class="eyebrow">Inside the launcher</p><h2>From the catalog<br>to your library.</h2><p>Keep a wishlist, import a ZIP or RAR, then pick up where you left off. Track playtime, collect screenshots and build your own tier list.</p>
+<div class="actions"><button aria-pressed="true" data-shot="home">Home</button><button data-shot="search" aria-pressed="false">Search</button></div></div>
+<button id="show" aria-label="Enlarge launcher screenshot"><img src="home.png" alt="DokiShelf home screen on a clean profile" loading="lazy" width="1366" height="810"></button>
+</div></section>
+<section id="download" class="wrap section split"><div><p class="eyebrow">Windows x64</p><h2>Get DokiShelf</h2><p>Version 4.6.0-beta.14 includes Python. The installer adds desktop and Start menu shortcuts. WebView2 may require an internet connection.</p><p class="small">This Windows installer is unsigned. Keep Windows security protections enabled. Only install software and mods from sources you trust.</p><p class="small"><a href="policy.html#signing">Code signing policy</a> · <a href="policy.html#privacy">Privacy</a> · <a href="policy.html#credits">Credits</a></p></div>
+<div class="links"><a download href="downloads/DokiShelf-Setup-4.6.0-beta.14-x64.exe">Windows installer <small>EXE · 13.3 MiB</small></a><a download href="downloads/DokiShelf-4.6.0-beta.14-x64-Portable.zip">Portable edition <small>ZIP</small></a><a href="downloads/SHA256SUMS.txt">File checksums <small>SHA-256</small></a></div></section>
+<section class="wrap section split" id="changes"><div><p class="eyebrow">Changelog</p><h2>What’s new</h2></div>
+<div><article><h3>4.6.0-beta.14</h3><p>Signed update checks are enabled. Windows setup now checks your installed edition before upgrading. Read our privacy and signing policies on the download page.</p></article><article><h3>4.6.0-beta.13</h3><p>Automatic updates are on by default. Turn them off to get a reminder on each launch when an update is available. New profiles receive one Discord invitation in Notifications. </p></article><article><h3>4.6.0-beta.12</h3><p>Prepare signed updates in the background and install on exit when idle. Automatic updates are opt-in. The online channel is not live yet.</p></article><article><h3>4.6.0-beta.11</h3><p>Enable Discord Rich Presence without a developer account. Choose whether to show library activity between games. Both options are off by default.</p></article><article><h3>4.6.0-beta.10</h3><p>Uninstall and reinstall mods with deeply nested Windows folders. If a previous attempt failed, try again from your library. No uninstall is retried automatically.</p></article><article><h3>4.6.0-beta.9</h3><p>Uninstall two mods at once and queue more while browsing. Follow progress from the lower right or open Downloads. Uninstall keeps saves and rankings.</p></article><article><h3>4.6.0-beta.8</h3><p>Retry a failed install from the website. Switching profiles now keeps download notifications separate.</p></article><article><h3>4.6.0-beta.7</h3><p>Direct downloads from the website now go straight to the launcher queue.</p></article><article><h3>4.6.0-beta.6</h3><p>Install mods from Discover with the Windows installer or the updated desktop launcher. Allow your browser to open DokiShelf when prompted.</p></article><article><h3>4.6.0-beta.5</h3><p>Updated 110 PC links, including A Brand New Day and Storm. Replacing a broken URL now clears its outdated availability check.</p></article><article><h3>4.6.0-beta.4</h3><p>Faster search, favorites and navigation. Ratings update without rebuilding your entire library.</p></article><article><h3>4.6.0-beta.3</h3><p>Smoother tier list editing and improved ranking exports.</p></article></div></section>
+<section class="wrap section split" id="faq"><div><p class="eyebrow">Help &amp; support</p><h2>Common questions</h2></div>
+<div>
+<details open><summary>Do I need the original game?</summary><p>Many mods require a clean copy of <a href="https://ddlc.moe/">Doki Doki Literature Club</a>. Finish the original story first. Neither the game nor mods are bundled with DokiShelf.</p></details>
+<details><summary>How do I install a mod?</summary><p>Choose your base game in the launcher. On this site, click the download icon on a mod or select Install in DokiShelf on its details page. If nothing opens, use the Windows installer and click again. For portable builds, keep DokiShelf in the DokiShelf folder on your Windows desktop. Find the title in Discover and follow the creator’s instructions. If a host requires a browser, download the file there and import the ZIP or RAR in Library.</p></details>
+<details><summary>How do I keep my saves when updating?</summary><p>Close games and finish transfers. Back up the Bibliotheque folder and %APPDATA%&#92;RenPy. Signed updates install on exit when idle. Turn off automatic installation in Settings → Maintenance and updates to receive reminders instead. You can also check manually in Settings → Maintenance and updates.</p></details>
+<details><summary>Can I use the launcher offline?</summary><p>Yes. You can browse the built-in catalog and launch compatible installed mods without an account. Downloads and link checks require an internet connection.</p></details>
+<details><summary>Where are my saved mods?</summary><p>Saved on this site is a list in this browser on this device. It stays separate from your DokiShelf library. Select the heart on a saved mod to remove it. Clearing browser data may also clear your list.</p></details>
+<details><summary>How do I uninstall DokiShelf?</summary><p>Close games and DokiShelf. Back up Bibliotheque and %APPDATA%&#92;RenPy. Open Windows Settings → Apps → Installed apps → DokiShelf → Uninstall. Personal data stays on disk. Keep it if you plan to reinstall.</p></details>
+<details><summary>How do I submit a mod or report a broken link?</summary><p>Join the <a href="https://discord.gg/T9FUtDyJav">DokiShelf Discord</a>. Use <a href="https://discord.com/channels/1585576996694392894/1585581824774770819">#submit-a-mod</a> for projects you can share or <a href="https://discord.com/channels/1585576996694392894/1585579717187346534">#broken-links</a> for a title and error. Remove personal data from logs.</p></details>
+</div></section>
+</main><footer><div class="wrap"><a class="word" href="#top"><img alt="" src="mark.svg" width="33" height="33">DokiShelf</a><p>Independent fan project. Unaffiliated with Team Salvato.<br>Mod titles and credits belong to their creators. <a href="policy.html">Privacy, credits and licensing</a></p><a href="https://discord.gg/T9FUtDyJav">Discord</a><a href="https://github.com/hhadrien09-byte/DokiShelf">Source code</a><a href="https://ddlc.moe/">Official DDLC</a></div></footer>
+<dialog id="detail"><button id="close" aria-label="Close dialog">×</button><div id="body"></div></dialog>
+</body></html>
+

@@ -1,0 +1,51 @@
+#app #rail40{flex:none;display:grid;place-items:center;width:30px;height:32px;background:transparent;color:var(--muted);border:0;border-radius:6px;cursor:var(--point417,pointer)}
+#app #rail40:hover{color:var(--text);background:var(--panel)}
+#app .topbar #crumb{margin-right:auto}
+#app .topbar #tools{margin-left:auto}
+@media(min-width:781px){
+html.rail40 #app{grid-template-columns:74px minmax(0,1fr)}
+html.rail40 #app .sidebar{width:74px;padding-inline:10px}
+html.rail40 #app .clean-brand{justify-content:center;padding-inline:0}
+html.rail40 #app :is(.clean-brand strong,.nav>span:not(.nav-ico),.profile-text,.running-game strong,.running-heading,#queue35 small){display:none}
+html.rail40 #app :is(.nav,#sidebar-profile,.running-game){justify-content:center;padding-inline:0;gap:0;min-width:0}
+html.rail40 #app .clean-nav{overflow-x:hidden}
+}
+html.glass40 #app :is(.topbar,.sidebar){background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(16px)}
+html.glass40 #app dialog{backdrop-filter:blur(20px)}
+html.avatarSet40 #app #sidebar-profile .profile-avatar{background:var(--avatar40) center/cover;color:transparent;border-radius:50%}
+.avatar40{height:64px;width:64px;object-fit:cover;border-radius:50%;display:block;margin-bottom:12px}
+html.bannerSet40 #app .me-pass{isolation:isolate;position:relative;overflow:hidden}
+html.bannerSet40 #app .me-pass:before{content:'';position:absolute;inset:0;background:var(--banner40) center/cover;z-index:-1;opacity:.24}
+#app .preferences40{margin-bottom:20px;display:grid;gap:17px}
+.head40,.volume40,.choice40{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head40{justify-content:space-between}
+.head40 h2{margin:0}
+.choices40{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:15px}
+.choice40 input{accent-color:var(--pink);width:16px;height:16px;margin:0}
+.choice40{cursor:var(--point417,pointer);flex-wrap:nowrap}
+#overlay40{display:grid;gap:14px}
+#overlay40 textarea{resize:vertical;min-height:110px;padding:12px 16px;line-height:26px;background:repeating-linear-gradient(transparent,transparent 25px,var(--line) 25px,var(--line) 26px) center 12px/100% 26px var(--bg);color:var(--text);font:16px/26px Georgia,serif;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:8px}
+.readout40{display:flex;flex-wrap:wrap;gap:25px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.readout40 strong{display:block;font:600 19px/1.5 Georgia,serif}
+#overlay40 small,.preferences40 small{color:var(--muted)}
+.volume40 input{width:125px;accent-color:var(--pink)}
+#gallery40{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#gallery40 button{padding:0;background:transparent;border:none;cursor:zoom-in}
+#gallery40 img{display:block;width:100%;height:auto;border-radius:6px}
+#gallery40 .wide40{grid-column:1/-1;cursor:zoom-out}
+html[data-theme=sayori] #app .sidebar{background-image:radial-gradient(ellipse at 30% 0%,#78c9ff1a,transparent 54%)}
+html[data-theme=monika] #app .clean-brand{border-bottom:1px double var(--line);margin-bottom:8px}
+html[data-theme=yuri] #app .crumb{font-style:italic;letter-spacing:-.3px}
+html[data-theme=natsuki] #app .sidebar{background-image:radial-gradient(#be528318 .85px,transparent 1px);background-size:11px 11px}
+html[data-animations=off] *,html[data-animations=off] *::before,html[data-animations=off] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+
+@media(min-width:781px) and (max-height:850px){
+ #app .clean-sidebar.sidebar{overflow:hidden;padding-block:12px}
+ #app .clean-sidebar .clean-brand{padding-block:2px 10px}
+ #app .clean-nav{display:grid!important;grid-auto-rows:auto;overflow-y:auto;flex:0 1 auto;min-height:0;gap:2px!important;align-content:start;scrollbar-width:thin}
+ #app .clean-nav hr{margin:4px 10px}
+ #app .clean-nav .nav{min-height:36px;padding-block:6px}
+ #app .clean-sidebar-bottom{flex:none}
+}
+#app .topbar #rail40,#app .topbar #rail40 *{-webkit-app-region:no-drag;app-region:no-drag}
+

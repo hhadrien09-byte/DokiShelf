@@ -1,0 +1,38 @@
+/* Keep browser controls outside the native game surface. */
+#resume316 button.miniToggle42{min-width:42px;width:42px;justify-content:center;padding:0;border-left:1px solid var(--line);border-radius:0;color:var(--muted)}
+#resume316 button.miniToggle42 svg{color:inherit}
+#resume316 button.miniToggle42[aria-pressed=true]{color:var(--pink);background:var(--panel2)}
+#resume316 button.miniToggle42[hidden],#dialog:has(#overlay40) #resume316{display:none}
+#mini42{position:fixed;z-index:44;border:0;background:#14141c;padding:0;box-shadow:0 0 0 1px var(--line),0 6px 24px #0006}
+#mini42:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#dialog:has(#overlay40){width:min(670px,94vw);max-width:94vw;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
+#dialog:has(#overlay40)::backdrop{background:linear-gradient(#0f0d17a6,#100d18bf),var(--doki-still42,none) center/cover no-repeat;backdrop-filter:blur(14px)}
+#dialog:has(#overlay40) .dialog-inner{padding:clamp(16px,3vw,30px)}
+#dialog:has(#overlay40) .dialog-header{margin-bottom:14px}
+#dialog:has(#overlay40) h2{font:600 clamp(21px,2.4vw,31px)/1.12 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+#dialog:has(#overlay40) h2:before{content:"";display:inline-block;width:11px;height:21px;margin-right:12px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#pause42{margin-left:auto;color:var(--pink);align-self:center}
+#saves42:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+#saves42 .btn{flex:1 0 auto;font-size:13px}
+#overlay40 .readout40{gap:15px;align-items:center;padding-bottom:13px}
+#overlay40 #result40:empty{display:none}
+#overlay40 .head40:last-child{padding-top:12px;border-top:1px solid var(--line)}
+#overlay40 .head40 .primary{margin-left:auto}
+@media(max-height:700px){#dialog:has(#overlay40) .dialog-inner{padding:16px 21px}#overlay40{gap:9px}#overlay40 textarea{min-height:66px;height:77px}}
+@media(max-width:610px){#resume316:not([hidden]){max-width:95vw}#resume316 button[data-resume316]{min-width:0;max-width:calc(95vw - 106px)}#overlay40 .readout40{gap:10px}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-animations=on] #dialog[open]:has(#overlay40){animation:unfold42 .15s ease-out}
+ html[data-animations=on] #dialog[open]:has(#overlay40)::backdrop{animation:veil42 .14s ease-out}
+}
+@keyframes unfold42{from{transform:translateY(6px);opacity:.45}to{transform:none;opacity:1}}
+@keyframes veil42{from{opacity:.5}to{opacity:1}}
+
+#opening42{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:14px;z-index:56;overflow:hidden;background:var(--bg);color:var(--text);text-align:center}
+#opening42 .launchArt42{width:min(56vw,610px);height:clamp(115px,34vh,330px);position:relative;background:none}
+#opening42 img{width:100%;height:100%;object-fit:contain}
+#opening42 h2{font:600 clamp(21px,2.1vw,36px)/1.2 Georgia,serif;letter-spacing:-.03em;max-width:80vw;overflow-wrap:anywhere;margin:12px auto 0}
+#opening42 p{font-size:14px;color:var(--muted);margin:0}
+@media(prefers-reduced-motion:no-preference){
+ html[data-animations=on] #opening42{animation:veil42 .15s ease-out}
+ html[data-animations=on] #opening42 p{animation:veil42 1.1s ease-in-out infinite alternate}
+}

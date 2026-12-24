@@ -1,0 +1,51 @@
+# Only used on GitHub-hosted ephemeral Windows runners.
+$ErrorActionPreference='Stop'
+if($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_REF -ne 'refs/heads/main' -or $env:GITHUB_REPOSITORY -ne 'hhadrien09-byte/DokiShelf'){throw 'Not a hosted DokiShelf main branch runner'}
+$setup=Join-Path $PSScriptRoot '../docs/downloads/DokiShelf-Setup-4.6.0-beta.14-x64.exe'
+if((Get-FileHash $setup).Hash -ne '5f9f2fa931244369a0a017e48a6eeeab05b1453b93bfc4545725407831ca089b'){throw 'Setup hash mismatch'}
+$testFolder=Join-Path $env:RUNNER_TEMP 'DokiShelfQa'
+New-Item $testFolder -ItemType Directory |Out-Null
+$assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($setup))
+$msiStream=$assembly.GetManifestResourceStream('DokiShelf.msi')
+$msiPath=Join-Path $testFolder 'candidate.msi'
+$file=[IO.File]::Create($msiPath)
+try{$msiStream.CopyTo($file)}finally{$file.Dispose();$msiStream.Dispose()}
+Set-Content "$msiPath.sha256" 'b166f3e9c34f245f247bb3f7ff9cf970e19292c4519e94e08cfbb7f64bf52078' -Encoding ascii
+$folder = Join-Path $env:LOCALAPPDATA 'Programs\DokiShelf'
+$desk = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'DokiShelf.lnk'
+$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'DokiShelf.lnk'
+$protocol = 'HKCU:\Software\Classes\dokishelf\shell\open\command'
+foreach($p in @($folder,$desk,$menu,'HKCU:\Software\Classes\dokishelf')){
+ if(Test-Path -LiteralPath $p){throw "Existing installation or registration found at $p"}
+}
+function Invoke-DokiMsi([string]$action,[string]$name,[string]$stage){
+ $package=Join-Path $testFolder $name
+ $expected=(Get-Content -LiteralPath "$package.sha256" -Raw).Trim()
+ if((Get-FileHash -LiteralPath $package).Hash -ne $expected){throw 'MSI checksum mismatch'}
+ $log=Join-Path $env:TEMP "DokiShelf-$stage.log"
+ $process=Start-Process -FilePath "$env:SystemRoot\System32\msiexec.exe" -ArgumentList "$action ""$package"" /qn /norestart /L*v ""$log""" -WindowStyle Hidden -Wait -PassThru
+ if($process.ExitCode -ne 0){throw "MSI error $($process.ExitCode). See $log"}
+}
+function Assert-DokiInstalled([string]$version){
+ foreach($p in @($desk,$menu,(Join-Path $folder 'DokiShelf.exe'))){if(!(Test-Path -LiteralPath $p)){throw "Missing $p"}}
+ if((Get-Content (Join-Path $folder 'update.json') -Raw|ConvertFrom-Json).version -ne $version){throw 'Incorrect version'}
+ $cmd=(Get-Item -LiteralPath $protocol).GetValue('')
+ if($cmd -ne """$folder\runtime\pythonw.exe"" -I -B ""$folder\app.py"" --install-uri ""%1"""){throw "Incorrect handler $cmd"}
+}
+Invoke-DokiMsi '/i' 'candidate.msi' 'install'
+Assert-DokiInstalled '4.6.0-beta.14'
+$testDir=Join-Path $folder 'Bibliotheque\.vault\profiles\test'
+New-Item $testDir -ItemType Directory -Force | Out-Null
+$save=Join-Path $testDir 'save.dat'
+$marker=[guid]::NewGuid().ToString()
+Set-Content -LiteralPath $save -Value $marker
+Invoke-DokiMsi '/fa' 'candidate.msi' 'repair'
+Assert-DokiInstalled '4.6.0-beta.14'
+if((Get-Content -LiteralPath $save) -ne $marker){throw 'Repair modified save data'}
+Invoke-DokiMsi '/x' 'candidate.msi' 'uninstall'
+foreach($p in @($desk,$menu,(Join-Path $folder 'DokiShelf.exe'),$protocol)){
+ if(Test-Path -LiteralPath $p){throw "Leftover registration or file $p"}
+}
+if((Get-Content -LiteralPath $save) -ne $marker){throw 'Uninstall modified save data'}
+Write-Output 'PASS Windows installation, repair, shortcuts, protocol, uninstall and save preservation'
+

@@ -1,0 +1,126 @@
+DokiShelf 4.6.0-beta.14 | Windows 10/11 x64 | Prépublication / Preview
+
+FR
+Le MSI installe DokiShelf dans %LOCALAPPDATA%\Programs\DokiShelf pour votre
+compte et crée des raccourcis sur le Bureau et dans Démarrer. Pour la version portable, extrayez
+tout le ZIP dans un nouveau dossier accessible en écriture et lancez DokiShelf.exe.
+Conservez les dossiers runtime et desktop à côté du lanceur. Aucun Python
+à installer. WebView2 affiche l'interface dans une fenêtre Windows. La barre supérieure de DokiShelf sert au déplacement. Double-cliquez sur
+une zone libre pour agrandir ou rétablir. Redimensionnez par les bords.
+Alt+Espace ou clic droit sur une zone libre ouvre le menu système.
+Depuis le lanceur, Alt+F4 et la croix ferment DokiShelf après la mise en pause des transferts.
+Pour le laisser tourner, utilisez Réduire. Double-cliquez sur l’icône de notification pour revenir,
+ou faites un clic droit pour ouvrir Bibliothèque ou Téléchargements, ou pour quitter. Quitter dans DokiShelf arrête le service.
+Si WebView2 est indisponible, DokiShelf propose de relancer sa fenêtre.
+Lancez DokiShelf.exe --browser pour contourner WebView2. Le ZIP de mise à jour
+depuis 3.0 conserve le navigateur. Les composants natifs sont fournis avec
+le MSI et le portable. Le profil du moteur reste dans %LOCALAPPDATA%\DokiShelf\WebView2.
+
+Lancez DokiShelf.exe --silent pour démarrer dans la zone de notification ou
+DokiShelf.exe --mod ID pour demander le lancement d’un mod de la bibliothèque.
+L’ID est composé de 32 chiffres hexadécimaux. Le raccourci ne contient aucun chemin de jeu.
+Par défaut en jeu intégré, Maj+Tab ouvre le carnet sur la page en cours et F9 revient à la bibliothèque.
+L’aperçu flouté du carnet reste en mémoire. Sur un moteur incompatible, le fond de secours reste visible.
+Utilisez l’icône du mini-lecteur dans la barre du jeu. Cliquez sur l’image pour reprendre.
+DokiShelf attend la fenêtre jusqu’à 90 secondes. Si une fenêtre SDL est recréée par le même
+processus, il tente de la rattacher pendant 6 secondes. Un jeu incompatible reste indépendant.
+La bibliothèque, la capture et le carnet acceptent trois raccourcis distincts parmi F6 à F10,
+F12 et Maj+Tab. Les mêmes touches peuvent aussi agir sur le mod. Si Windows indique que la
+fenêtre du jeu ne répond plus durant huit secondes continues, DokiShelf signale le blocage
+et tente un retour à la bibliothèque sans interrompre le processus.
+F11 bascule le plein écran. F12 capture uniquement la fenêtre du jeu dans Images\DokiShelf.
+Certains moteurs graphiques ne transmettent pas les images à Windows.
+Le volume agit sur les sessions audio propres au jeu intégré sur la sortie multimédia par défaut.
+L’option « Baisser le son du jeu en arrière-plan » réduit leur volume au quart pendant la navigation,
+y compris dans le mini-lecteur. Reprendre le jeu ou désactiver l’option rétablit le niveau initial.
+Une modification manuelle reste prioritaire. Les autres applications ne sont pas concernées.
+
+Migration portable depuis 2.6 ou 3.1. Fermez la version précédente et conservez une sauvegarde
+complète de son dossier Bibliotheque ainsi que des sauvegardes Ren'Py externes.
+Avant le premier démarrage, copiez Bibliotheque à côté du nouveau DokiShelf.exe.
+Ne fusionnez pas de dossiers existants. Ne réutilisez pas une bibliothèque
+migrée dans une version antérieure. Le MSI ne contient aucune donnée utilisateur.
+Pour désinstaller le MSI, ouvrez Paramètres > Applications. Sauvegardez vos
+données avant toute installation, réparation ou désinstallation.
+Depuis un ancien MSI, fermez DokiShelf et les jeux avant de lancer le nouveau
+MSI. Gardez une copie séparée de Bibliotheque pendant la mise à niveau.
+Le complément Desktop-Setup ajoute un hôte Windows lorsque le dossier desktop
+est absent. Versions reconnues : 3.1.0-beta.7 à beta.9, 3.2.0, 3.2.1, 3.3.0-beta.1, 3.4.0-beta.1, 3.5.0-beta.1, 3.6.0-beta.1, 4.0.0-beta.1, 4.1.0-beta.1, 4.1.0-beta.2, 4.1.0-beta.3, 4.1.0-beta.4, 4.1.0-beta.5, 4.1.0-beta.6, 4.1.0-beta.7, 4.1.0-beta.8, 4.1.0-beta.9, 4.2.0-beta.1 à 5, 4.3.0-beta.1, 4.4.0-beta.1, 4.4.0-beta.2
+et 4.6.0-beta.14.
+Il ne remplace ni une version MSI ni un hôte natif existant.
+Cette prépublication ne porte pas de signature Authenticode.
+
+EN
+Use DokiShelf.exe --silent for tray startup or DokiShelf.exe --mod ID to request a library game.
+IDs are 32 hexadecimal characters. Game executable paths are not accepted.
+By default in an embedded game, Shift+Tab opens the notebook over the current page. F9 opens the library.
+The blurred preview stays in memory. Incompatible renderers use a fallback background.
+Use the mini player icon in the game bar. Click the preview to resume. F11 toggles fullscreen.
+The launcher waits up to 90 seconds for a game window. If SDL recreates the window in the
+same process, the launcher retries for 6 seconds. Incompatible games stay separate.
+Library, capture and notebook support three distinct shortcuts from F6 through F10,
+F12 and Shift+Tab. These keys may also trigger the game’s own actions. When Windows reports
+the game window as unresponsive for eight continuous seconds, DokiShelf reports the delay
+and tries to return to the library without terminating the process.
+F12 captures just the game window to Pictures\DokiShelf. Some renderers cannot be captured.
+Volume applies to the embedded process’s own sessions on the default multimedia output.
+“Lower game audio in background” reduces game volume to one quarter while browsing, including
+in the mini player. Resume or turn off the setting to restore the previous volume. Manual
+changes take priority. Other applications are unaffected.
+
+The MSI installs for the current user under %LOCALAPPDATA%\Programs\DokiShelf
+and creates Start menu and desktop shortcuts. For portable use, extract the entire ZIP
+to a new writable directory and run DokiShelf.exe. Keep runtime and desktop next to it.
+No separate Python installation is needed. Drag the empty part of the top bar to move
+the native window. Double-click to maximize or restore and resize along
+the edges. Press Alt+Space or right-click the free space for the system
+menu. In the launcher, Alt+F4 and the close button quit DokiShelf after pausing transfers.
+Minimize to keep it running. Double-click the tray icon to return or right-click to quit.
+Use Quit in DokiShelf to stop the service. The tray menu also opens Library or Downloads.
+If WebView2 is unavailable, DokiShelf offers to restart its window. Use DokiShelf.exe --browser
+to skip WebView2. A ZIP update from 3.0 retains browser mode. Native binaries
+come with the MSI and portable builds. The WebView2 profile is stored in
+%LOCALAPPDATA%\DokiShelf\WebView2.
+
+Portable migration from 2.6 or 3.1. Close the previous version and back up the entire
+Bibliotheque folder and any external Ren'Py saves. Before the first launch,
+copy Bibliotheque next to the new DokiShelf.exe. Never merge existing folders
+or reuse a migrated library with an older release. The MSI contains no user
+data. Uninstall the MSI from Windows Settings > Apps. Back up your data before
+installing, repairing or uninstalling. For an MSI upgrade, close the
+launcher and games first. Keep a separate backup of Bibliotheque.
+Desktop-Setup adds the native host if there is no desktop directory.
+Supported versions include 3.1.0-beta.7 to beta.9, 3.2.0, 3.2.1, 3.3.0-beta.1, 3.4.0-beta.1, 3.5.0-beta.1, 3.6.0-beta.1, 4.0.0-beta.1, 4.1.0-beta.1, 4.1.0-beta.2, 4.1.0-beta.3, 4.1.0-beta.4, 4.1.0-beta.5, 4.1.0-beta.6, 4.1.0-beta.7, 4.1.0-beta.8, 4.1.0-beta.9, 4.2.0-beta.1 to 5, 4.3.0-beta.1, 4.4.0-beta.1, 4.4.0-beta.2
+and 4.6.0-beta.14. It does
+not replace an MSI or an existing native host. This preview is unsigned.
+
+Microsoft WebView2 SDK 1.0.4402.50
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50
+See desktop\LICENSE.txt and desktop\NOTICE.txt. Browser runtime not included.
+
+CPython 3.14.11 Windows x64 embedded distribution
+https://www.python.org/downloads/release/python-31411/
+PSF and bundled notices in runtime\LICENSE.txt
+The python314._pth search path includes the parent application directory.
+OpenSSL 3.5.10, Apache License 2.0
+https://github.com/openssl/openssl/blob/openssl-3.5.10/LICENSE.txt
+Microsoft Visual C++ runtime DLLs are supplied by the official Python package.
+
+Jeu intégré • Integrated game
+FR — Les jeux compatibles s’ouvrent en plein écran par défaut. F11 alterne
+fenêtre et plein écran dans DokiShelf comme dans la partie. Le choix reste
+actif pour la session. Le retour depuis le menu Ren’Py, le raccourci F9 et
+la fin de la partie conservent le même affichage. Reprendre réaffiche le jeu.
+Quitter le jeu demande une fermeture normale de la partie intégrée. Le jeu
+peut demander de confirmer ou refuser la fermeture. Masquer le jeu ne
+garantit ni la pause ni la coupure du son. DokiShelf
+restitue sa fenêtre au jeu avant la fermeture du lanceur. Les jeux en plein
+écran exclusif ou incompatibles restent indépendants.
+EN — Compatible games start in full screen by default. Press F11 to toggle
+full screen in the launcher or in the game. Your choice stays in effect for
+the session. Quit game asks the embedded game to close normally. The game
+can request confirmation or decline. The Ren’Py menu, F9 and game exit keep
+the current window size
+and display mode. Select Resume to return. Hiding a game does not guarantee
+it pauses or mutes its audio. DokiShelf detaches the game before closing.
+Exclusive full-screen or incompatible games stay separate.

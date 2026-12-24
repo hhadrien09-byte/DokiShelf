@@ -1,0 +1,39 @@
+#dialog .percent40{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+#dialog .percent40 select{width:auto;min-width:84px;font:inherit}
+#app .lib31,#app .discover34>.row3{gap:4px 8px;flex-wrap:wrap}
+#app .lib31 select{max-width:min(100%,255px)}
+#app .lib31 button[aria-pressed=true],#app .filters3 button[aria-pressed=true]{color:var(--pink-light);background:var(--panel2)}
+#app .library-result-heading .subtle-text{display:inline;color:var(--muted);font-size:12px}
+#app #mod-results .row-art{width:var(--row40,58px);height:var(--row40,58px);flex-basis:var(--row40,58px)}
+#app #mod-results .measure40{display:inline-flex;align-items:center;gap:7px;min-width:0;margin-top:3px;color:var(--muted);font-size:12px}
+#app #mod-results .measure40 small{margin:0;padding:0;border:0;color:inherit;font-size:12px}
+#app #mod-results .measure40 progress{accent-color:var(--pink);width:62px;height:7px}
+#app .dup40{color:var(--pink-light);font-size:12px;line-height:1.6}
+#app .cover31 .measure40{margin:4px 14px}
+#app [data-local40][draggable=true] :is(button,strong),#app [data-local40][draggable=true]{cursor:grab}
+#app [data-local40].source40{opacity:.5}
+#app [data-local40].target40{outline:2px solid var(--pink);outline-offset:2px}
+#app #mod-results :is(.cover31,.library-row,.mod-card){user-select:none}
+#app .exc40 input{min-height:36px;padding:8px 10px;border-radius:8px;color:var(--text);background:var(--bg);border:1px solid var(--line);max-width:100%}
+#hint40{position:fixed;z-index:90;pointer-events:none;max-width:min(320px,90vw);border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:14px;line-height:1.6;padding:14px 18px;box-shadow:0 12px 26px #10081744;overflow-wrap:anywhere}
+#hint40 small,.manage40 small,.manage40 p{color:var(--muted);font-size:13px}
+.manage40,.manage40 form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;line-height:1.5}
+.manage40 :is(h3,p){margin:0}
+.manage40 :is(.folderList40,.history40,.folders40){max-height:225px;overflow:auto;overscroll-behavior:contain}
+.manage40 .folders40{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px;padding:6px}
+.manage40 button.folder40,.manage40 .history40 button{color:var(--text);border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:10px;background:var(--panel)}
+.manage40 button.folder40{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;background:linear-gradient(130deg,color-mix(in srgb,var(--pink) 14%,var(--panel)),var(--panel))}
+.manage40 .folderPic40{grid-column:1/-1;width:100%;height:72px;display:grid;place-items:center;overflow:hidden}
+.manage40 :is(.folderPic40,.compact40) img{width:100%;height:100%;object-fit:contain;max-height:inherit;min-height:0}
+.manage40 .compact40{width:58px;height:40px;display:grid;place-items:center;overflow:hidden;flex:none}
+.manage40 :is(.folderPic40,.compact40){grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.manage40 .initials{font:italic 22px Georgia;color:var(--pink)}
+.manage40 .folderList40 label,.manage40 .history40 button{display:flex;align-items:center;gap:12px;padding:7px 10px;width:100%;cursor:var(--point417,pointer);border-bottom:1px solid var(--line)}
+.manage40 .folderList40 :is(span,small),.manage40 .history40 span,.manage40 .folder40 strong{overflow-wrap:anywhere;min-width:0}
+.manage40 .folderList40 small{margin-left:auto}
+.manage40 label:has(input:checked),.manage40 button:hover{background:var(--panel2)}
+.manage40 [type=checkbox]{flex:none;width:17px;height:17px;accent-color:var(--pink)}
+.manage40 :is(input,select,button):focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.manage40 .history40 button{border:0;border-radius:0;text-align:left}
+.manage40 .history40{max-height:50vh}
+@media(max-width:850px){#app .library-result-heading .subtle-text{display:none}#app .lib31 select{max-width:100%}}

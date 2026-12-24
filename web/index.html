@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DokiShelf — Mod Launcher</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/edition.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/look.css"><link rel="stylesheet" href="/memories.css"><link rel="stylesheet" href="/care.css"><link rel="stylesheet" href="/circle.css"><link rel="stylesheet" href="/compare318.css"><link rel="stylesheet" href="/inbox318.css"><link rel="stylesheet" href="/collections319.css"><link rel="stylesheet" href="/timeline319.css"><link rel="stylesheet" href="/quick319.css"><link rel="stylesheet" href="/reading34.css"><link rel="stylesheet" href="/queue35.css"><link rel="stylesheet" href="/shelves40.css"><link rel="stylesheet" href="/play40.css"><link rel="stylesheet" href="/folio41.css"><link rel="stylesheet" href="/match41.css"><link rel="stylesheet" href="/stage42.css"><link rel="stylesheet" href="/reading43.css"><link rel="stylesheet" href="/desk44.css"><link rel="stylesheet" href="/library45.css"><link rel="stylesheet" href="/detail45.css"><link rel="stylesheet" href="/design45.css"><link rel="stylesheet" href="/photos452.css"><link rel="stylesheet" href="/auto452.css"><link rel="stylesheet" href="/rank463.css"></head>
+<body>
+<div id="app">
+<aside class="sidebar clean-sidebar" aria-label="Navigation DokiShelf">
+ <div class="clean-brand"><img src="/logo.svg" width="42" height="42" alt="" fetchpriority="high"><strong translate="no">DokiShelf<svg aria-hidden="true" class="ink456" viewBox="0 0 124 10" preserveAspectRatio="none"><path fill="none" stroke="currentColor" pathLength="1" d="M2 7 Q42 1 121 3 Q106 4 91 8"/></svg></strong></div>
+ <nav class="clean-nav" aria-label="Sections">
+  <button class="nav active" data-view="library" title="Bibliothèque" aria-current="page"><span class="nav-ico">▦</span><span>Bibliothèque</span></button>
+  <button class="nav" data-view="discover" title="Découvrir"><span class="nav-ico">⌕</span><span>Découvrir</span></button>
+  <button class="nav" data-view="tier" title="Tier list"><span class="nav-ico">☷</span><span>Tier list</span></button>
+  <button class="nav" data-view="activity" title="Activité"><span class="nav-ico">◷</span><span>Activité</span></button>
+  <button class="nav" data-view="studio" title="Mon espace"><span class="nav-ico">◇</span><span>Mon espace</span></button>
+ </nav>
+ <div id="running-summary" class="running-summary" hidden></div>
+ <div class="clean-sidebar-bottom">
+  <div id="sidebar-profile" class="sidebar-profile"></div>
+  <div class="clean-bottom-actions"><button class="nav" data-view="settings" title="Paramètres"><span class="nav-ico">⚙</span><span>Paramètres</span></button></div>
+ </div>
+</aside>
+<main>
+ <header class="topbar"><h1 id="crumb" class="crumb">Bibliothèque</h1><div class="top-actions" id="tools"><button class="btn primary" id="import-button"><span class="plus">+</span> Importer ZIP / RAR</button></div></header>
+ <section id="content" class="content" aria-live="polite"></section>
+</main>
+</div>
+
+<input type="file" id="download-zip-input" accept=".zip,.rar,application/zip,application/vnd.rar" hidden>
+<input type="file" id="zip-input" accept=".zip,.rar,application/zip,application/vnd.rar" multiple hidden>
+<input type="file" id="base-input" accept=".zip,application/zip" hidden>
+<input type="file" id="cover-input" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog id="dialog" class="dialog"><div id="dialog-body"></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<div id="drop-overlay" class="drop-overlay" hidden><div class="overlay-inner"><div class="upload-mark">⇧</div><h2>Dépose tes archives ZIP ou RAR</h2><p>Les mods seront extraits dans des dossiers séparés.</p></div></div>
+<div class="busy-overlay" id="busy-overlay" hidden><div class="busy-card"><div class="spinner"></div><h2 id="busy-title">Importation du mod…</h2><p id="busy-text">Préparation des fichiers</p><div class="progress"><div id="progress-value"></div></div></div></div>
+<script defer src="/edition.js"></script><script defer src="/atlas.js"></script><script defer src="/look.js"></script><script defer src="/circle.js"></script><script src="/app.js" defer></script>
+<script defer src="/vault.js"></script><script defer src="/memories.js"></script><script defer src="/care.js"></script><script defer src="/compare318.js"></script><script defer src="/inbox318.js"></script><script defer src="/collections319.js"></script><script defer src="/timeline319.js"></script><script defer src="/quick319.js"></script><script defer src="/queue35.js"></script><script defer src="/desktop36.js"></script><script defer src="/shelves40.js"></script><script defer src="/safety40.js"></script><script defer src="/photos452.js"></script><script defer src="/play40.js"></script><script defer src="/folio41.js"></script><script defer src="/match41.js"></script><script defer src="/stage42.js"></script><script defer src="/reading43.js"></script><script defer src="/desk44.js"></script><script defer src="/library45.js"></script><script defer src="/detail45.js"></script><script defer src="/design45.js"></script><script defer src="/auto452.js"></script><script defer src="/rank463.js"></script><script defer src="/en.js"></script></body>
+</html>

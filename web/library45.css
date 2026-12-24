@@ -1,0 +1,103 @@
+/* Keep the existing controls and all four shelf views. */
+html.design45 #app .shelfBar45{display:grid;grid-template-columns:minmax(135px,1fr) minmax(100px,145px) minmax(115px,190px) minmax(110px,156px) auto auto;gap:8px;align-items:center;margin:0}
+html.design45 #app .shelfBar45 :is(select,.search-box,.shelfMore45,.layout-switch){background:transparent;border:1px solid var(--line);border-radius:5px;height:38px;min-height:0;color:var(--text);min-width:0;max-width:none;box-sizing:border-box}
+html.design45 #app .shelfBar45 :is(select,.search-box){width:100%;margin:0;padding:0 10px;font-size:13px}
+html.design45 #app .shelfBar45 select{color:var(--muted);text-overflow:ellipsis}
+html.design45 #app .shelfBar45 option{background:var(--panel);color:var(--text)}
+html.design45 #app .shelfBar45 .search-box input{font-size:13px}
+html.design45 #app .shelfBar45 .shelfMore45{display:grid;place-items:center;width:38px;padding:0}
+html.design45 #app .shelfBar45 :is(.shelfMore45[aria-expanded=true],.shelfMore45:hover,.hasFilter45,.layout-switch .active){background:var(--panel2);color:var(--pink)}
+html.design45 #app .shelfBar45 .search-box:focus-within{border-color:var(--pink)}
+html.design45 #app #shelfTools45[hidden]{display:none}
+html.design45 #app #shelfTools45:not([hidden]){display:flex;flex-wrap:wrap;gap:5px 9px;margin:12px 0 0;padding:9px 0;border-block:1px solid var(--line)}
+html.design45 #app #shelfTools45 .btn{border-radius:5px;min-height:34px}
+html.design45 #app .library-result-heading:has(.library-summary){margin:17px 0 14px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;color:var(--muted)}
+html.design45 #app .library-result-heading .subtle-text{display:none}
+html.design45 #app .library-result-heading .library-summary{display:flex;gap:4px 20px;align-items:baseline;flex-wrap:wrap;padding:0;margin:0}
+html.design45 #app .library-result-heading .library-summary>div{border:0;gap:6px;align-items:baseline;padding:0}
+html.design45 #app .library-result-heading .library-summary>div:first-child{display:none}
+html.design45 #app .library-summary strong,html.design45 #app #results-count{color:var(--text);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+html.design45 #app #mod-results .mod-grid{gap:20px 17px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--width31,204px)),1fr));align-items:start;grid-auto-rows:auto}
+html.design45 #app #mod-results .leaf34{display:block;position:relative;min-width:0;height:auto;color:#f5f2ee;isolation:isolate;overflow:visible}
+html.design45 #app #mod-results .leaf34 .card-open{position:relative;display:block;width:100%;margin:0;padding:0;border:0;border-radius:5px;text-align:left;background:none}
+html.design45 #app #mod-results .leaf34 .card-open .mod-cover{display:grid;place-items:center;aspect-ratio:16/10;width:100%;height:auto;max-height:none;min-height:0;padding:0;overflow:hidden;border-radius:5px;position:relative;background:#24252c}
+html.design45 #app #mod-results .leaf34 .mod-cover:before{display:block;filter:blur(19px);opacity:.28;pointer-events:none}
+html.design45 #app #mod-results .leaf34 .mod-cover:after{border-left:0;box-shadow:inset 0 0 0 1px #fff1;z-index:2}
+html.design45 #app #mod-results .leaf34 .mod-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;box-sizing:border-box;padding:5px}
+html.design45 #app #mod-results .leaf34 .mod-info{position:static;margin:0;padding:0}
+html.design45 #app #mod-results :is(.cover31,.library-row){border-radius:5px}
+html.design45 #app #mod-results .cover31 .jacket31 img{object-fit:contain}
+html.design45 #app #mod-results :is(.cover31,.row-identity,.card-open,.play-btn):focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (max-width:960px){
+ html.design45 #app .shelfBar45{grid-template-columns:repeat(3,minmax(0,1fr)) auto auto}
+ html.design45 #app .shelfBar45 .search-box{grid-column:1/-1}
+}
+@media (max-width:640px){
+ html.design45 #app .shelfBar45{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+ html.design45 #app .shelfBar45 .search-box{grid-column:1/3}
+ html.design45 #app .shelfBar45 .layout-switch{grid-column:3;grid-row:1}
+ html.design45 #app .shelfBar45 .shelfMore45{grid-column:4;grid-row:1}
+ html.design45 #app .shelfBar45 #library-sort{grid-column:3/5}
+}
+@media (prefers-reduced-motion:no-preference){
+}
+
+.launch455{flex:none;pointer-events:none}
+#app .row-actions .play-btn,#dialog .play-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:18px}
+#app .row-actions .play-btn{width:auto;min-width:82px;padding:7px 12px}
+#app .row-actions .launch455{width:15px;height:15px}
+#dialog .reader45 .d45-cta .primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:22px}
+
+/* Library cards reserve the same space in both states. */
+#app #mod-results .mod-grid .leaf34{
+ --rise:47px;--pad:11px;--caption:56px;
+ border-radius:11px;overflow:hidden;background:#1e1f25;
+ box-shadow:inset 0 0 0 1px #ffffff12;
+}
+#app #mod-results .mod-grid .leaf34 .card-open{border-radius:inherit;display:block;width:100%;padding:0;margin:0}
+#app #mod-results .mod-grid .leaf34 .card-open .mod-cover{
+ width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1.32;
+ border-radius:11px 11px 0 0;isolation:isolate;position:relative;
+}
+#app #mod-results .mod-grid .leaf34 .mod-cover :is(img,.emptyBook415){
+ position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:none;
+ box-sizing:border-box;object-fit:contain;padding:7px;
+}
+#app #mod-results .mod-grid .leaf34 .card-caption{
+ position:relative;z-index:2;display:flex;align-items:center;
+ padding:0 var(--pad);height:var(--caption);min-height:var(--caption);box-sizing:border-box;
+}
+#app #mod-results .mod-grid .leaf34 .card-caption strong{
+ color:var(--text);line-height:19px;max-height:38px;overflow-wrap:anywhere;-webkit-line-clamp:2;
+}
+#app #mod-results .mod-grid .leaf34 .mod-info{position:static;padding:0;margin:0}
+#app #mod-results .mod-grid .leaf34 .card-meta{display:none}
+#app #mod-results .mod-grid .leaf34 .card-controls{
+ position:absolute;inset:auto var(--pad) var(--pad);display:flex;gap:7px;z-index:3;
+ margin:0;padding:0;width:auto;opacity:0;pointer-events:none;transform:translateY(9px);
+}
+#app #mod-results .mod-grid .leaf34 .card-controls button{
+ display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:38px;
+ padding:0;border-radius:7px;border:0;font:650 14px/1 'Segoe UI',sans-serif;
+}
+#app #mod-results .mod-grid .leaf34 .card-controls .play-btn{flex:1;background:var(--pink);color:#28151e;width:auto}
+#app #mod-results .mod-grid .leaf34 .card-controls .more457{flex:0 0 38px;background:#ffffff15;color:var(--text)}
+#app #mod-results .mod-grid .leaf34 .card-controls button:hover{filter:brightness(1.09)}
+#app #mod-results .mod-grid .leaf34 .card-controls .more457:hover{background:#ffffff26}
+#app #mod-results .mod-grid .leaf34 .card-controls button:active{transform:scale(.97)}
+#app #mod-results .mod-grid .leaf34 :is(.card-open,.more457):focus-visible{outline:2px solid var(--pink);outline-offset:-3px}
+#app #mod-results .mod-grid .leaf34:is(:hover,:focus-within){box-shadow:inset 0 0 0 1px #ffffff32}
+#app #mod-results .mod-grid .leaf34:is(:hover,:focus-within) .card-caption{transform:translateY(calc(-1 * var(--rise)));background:linear-gradient(to bottom,#1e1f25ec,#1e1f25 85%);margin-inline:1px;padding-inline:calc(var(--pad) - 1px)}
+#app #mod-results .mod-grid .leaf34:is(:hover,:focus-within) .card-controls{opacity:1;pointer-events:auto;transform:none}
+#app #mod-results .mod-grid .leaf34:is(:hover,:focus-within) .mod-cover :is(img,.emptyBook415){height:calc(100% - var(--rise))}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ html[data-animations=on] #app #mod-results .mod-grid .leaf34 .card-caption{transition:transform .16s ease-out}
+ html[data-animations=on] #app #mod-results .mod-grid .leaf34 .card-controls{transition:opacity .13s ease-out,transform .16s ease-out}
+ html[data-animations=on] #app #mod-results .mod-grid .leaf34 .mod-cover :is(img,.emptyBook415){transition:height .16s ease-out}
+}
+@media(hover:none){
+ #app #mod-results .mod-grid .leaf34{padding-bottom:var(--rise);--caption:51px}
+ #app #mod-results .mod-grid .leaf34 .card-controls{opacity:1;pointer-events:auto;transform:none}
+ #app #mod-results .mod-grid .leaf34:is(:hover,:focus-within) .card-caption{transform:none}
+ #app #mod-results .mod-grid .leaf34:is(:hover,:focus-within) .mod-cover :is(img,.emptyBook415){height:100%}
+}

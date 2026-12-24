@@ -1,0 +1,27 @@
+#app .tabs452{display:flex;align-items:center;gap:clamp(12px,1.8vw,28px);overflow:auto;white-space:nowrap;margin:0 0 18px}
+#app .tabs452 .page-tab{display:inline-flex;align-items:center;gap:7px;flex-shrink:0}
+.tabs452 svg{width:15px;height:15px}
+#app .tabs452 .active svg{fill:currentColor}
+#app .leaf34>.mark3[data-do=fav]{position:absolute;top:7px;right:7px;z-index:5;display:grid;place-items:center;min-height:0;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:#111216cc;color:#fff;opacity:0}
+#app .leaf34:is(:hover,:focus-within)>.mark3[data-do=fav],#app .leaf34>.mark3[data-do=fav][aria-pressed=true]{opacity:1}
+#app .leaf34>.mark3[data-do=fav][aria-pressed=true],#app .row-actions .mark3[aria-pressed=true]{color:var(--pink)}
+#app .mark3[data-do=fav][aria-pressed=true] svg{fill:currentColor}
+#app .row-actions .mark3{padding:4px;min-height:30px;background:none;border:0}
+#app .row-actions{display:flex;align-items:center;gap:4px}
+#app .row-actions .play-btn{min-width:0}
+@media(hover:none){#app .leaf34>.mark3[data-do=fav]{opacity:1}}
+#dialog .auto452,#app [data-cmd=saveLook],#app [data-form=identity] button[type=submit]{font-size:13px;font-weight:450;background:transparent;border:none;color:var(--muted)}
+#dialog .auto452.failed452,#app .failed452{color:var(--pink)}
+#dialog .reader45 .page-tabs .auto452{margin-left:auto}
+#app .tabs452+.mod-grid{margin-top:14px}
+
+#context36 [data-action=delete-mod]{color:var(--pink)}
+#app .gone454 .card-open{opacity:.68}
+dialog.confirm454{color:inherit;background:var(--panel,#21212a);border:1px solid #8885;border-radius:12px;padding:24px;width:min(440px,92vw);box-shadow:0 12px 55px #0006;overflow-wrap:anywhere}
+dialog.confirm454::backdrop{background:#0009}
+dialog.confirm454 h2{margin:0 0 15px;font-size:21px}
+dialog.confirm454 p{line-height:1.55;color:var(--muted)}
+dialog.confirm454 form{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-top:24px}
+dialog.confirm454 button.danger{color:#ff95a8}
+
+#app .offline454{pointer-events:none;position:absolute;top:8px;left:8px;z-index:3;font-size:12px;line-height:1.45;color:#fff;background:#141519e8;border-radius:4px;padding:3px 7px}

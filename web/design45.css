@@ -1,0 +1,77 @@
+html.design45[data-theme=default]{--bg:#15161a;--panel:#1d1e23;--panel2:#28292f;--line:#33343a;--text:#fffaf6;--muted:#b9b8bf;--pink:#ffa4b6;--radius:6px}
+html.design45 #app :is(.btn,.nav,.page-tab,select,.search-box){border-radius:5px}
+html.design45 #app .sidebar.clean-sidebar{background:#101115;border-right:1px solid #25262a}
+html.design45 #app .sidebar .clean-nav .nav{font-size:14px;letter-spacing:.04px}
+html.design45 #app .sidebar .clean-nav .nav.active{color:var(--text);background:#24232a}
+html.design45 #app .sidebar .clean-nav .nav.active svg{color:var(--pink)}
+html.design45 #app .sidebar .nav small{margin-left:auto;color:var(--muted);font:12px 'Segoe UI';font-variant-numeric:tabular-nums}
+html.design45 #app .sidebar .nav.active small{margin-right:14px}
+html.design45 #app .sidebar .more31 svg{stroke-width:3}
+html.design45 #app .sidebar .clean-nav hr{margin-block:12px}
+html.design45 #app .topbar #crumb{font:600 clamp(21px,1.7vw,32px)/1.15 Georgia,serif;letter-spacing:-.7px}
+html.design45 #app .topbar{border-bottom:0}
+html.design45 #app #quick{background:#202126}
+html.design45 #app .settings-card.skin45{margin-bottom:0;border-bottom:0;border-radius:6px 6px 0 0;padding-bottom:5px}
+html.design45 #app .skin45+.locale45{border-radius:0 0 6px 6px;border-top:0;padding-top:5px}
+html.design45 #skin45{width:min(190px,50%)}
+html.design45 #app .feature45{isolation:isolate;position:relative;display:grid;grid-template-columns:48% 52%;min-height:clamp(290px,25vw,450px);border:0;border-radius:6px;padding:0;overflow:hidden;background:#21212b;align-items:stretch}
+html.design45 #app .feature45:before{display:none}
+html.design45 #app .feature45:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#14141bed 0%,#15151bb8 31%,#15151b21 70%),linear-gradient(0deg,#10111777,transparent 58%);pointer-events:none}
+html.design45 #app .feature45 .haze45{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;filter:blur(38px) saturate(1.45);opacity:.83;z-index:-2}
+html.design45 #app .feature45 .face45{grid-area:1/2;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-width:0;max-width:none;inset:auto}
+html.design45 #app .feature45 .face45:before,html.design45 #app .feature45 .face45:after{display:none}
+html.design45 .face45 .mark45{position:absolute;inset:7% 7% 8% 0;display:grid;place-items:center}
+html.design45 #app .feature45 .face45 :is(img,svg){position:absolute;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 24px #1513223d)}
+html.design45 #app .feature45 .face45 :is(.art45,.scene43){inset:0;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+html.design45 #app .feature45 .story45{grid-area:1/1;align-self:center;max-width:none;padding:36px 0 36px clamp(24px,3vw,60px);text-shadow:none;z-index:1}
+html.design45 #app .feature45 h2{color:#fffaf6;font:normal clamp(39px,3.8vw,72px)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere;margin:13px 0}
+html.design45 #app .feature45 p{color:#e0dfe4;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.chapter45{display:flex;gap:8px;align-items:center;font-size:14px;color:#ffbbcc;font-weight:600}
+.chapter45 svg{width:15px;height:17px}
+.choices45{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-top:27px}
+html.design45 #app .feature45 .choices45 .btn{display:flex;align-items:center;justify-content:center;gap:11px;min-height:43px;padding:10px 19px;margin:0;font:600 14px 'Segoe UI';background:#fff1;border:1px solid #ffffff20;color:var(--text)}
+html.design45 #app .feature45 .choices45 .primary{background:var(--pink);border:0;color:#23171f}
+html.design45 #app .feature45 .choices45 button:hover{filter:brightness(1.12);box-shadow:0 0 0 1px #fff5}
+html.design45 #app .feature45 .turns45{position:absolute;inset:auto 12px 12px auto;display:flex;gap:4px;max-width:none;background:#15151bc9;padding:2px;border-radius:5px}
+.turns45 .turn34:first-child svg{transform:rotate(180deg)}
+html.design45 #app .line3{margin:28px 0 14px;align-items:center}
+html.design45 #app .line3 h2{font:normal clamp(21px,1.65vw,31px)/1.2 Georgia,serif;letter-spacing:-.45px}
+html.design45 #app .line3 .btn{font-size:13px}
+html.design45 #app .homeLinks45{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 0;margin-top:26px;border-top:1px solid var(--line)}
+html.design45 #app .homeLinks45 button{background:transparent;color:var(--muted);border:0}
+html.design45 #app .homeLinks45 button:hover{color:var(--text)}
+html.design45 #app .tile3 .paper3{border-radius:5px}
+html.design45 #app .tile3 .open3 strong{font-weight:550}
+html.design45 #app .tile3 .paper3>img{transition:transform .19s ease-out}
+html.design45 #app .tile3:is(:hover,:focus-within) .paper3>img{transform:scale(1.025)}
+html.design45 #app .tile3 .open3:focus-visible{outline:2px solid var(--pink);outline-offset:-1px}
+html.design45 #context36{border-radius:7px;box-shadow:0 16px 54px #0006}
+html.design45 #context36 button{border-radius:4px}
+.presence45{padding:10px 15px;border-left:2px solid var(--pink);display:grid;gap:4px;background:var(--bg);margin:14px 0;overflow-wrap:anywhere}
+.presence45 :is(small,span){color:var(--muted);font-size:13px}
+.presence45 small{margin-bottom:5px}
+html.design45 #opening42>.haze45{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(55px);opacity:.25;z-index:-1}
+html.design45 #opening42{isolation:isolate}
+html.design45 #app .catalog-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+html.design45 #app .catalog-controls .search-box{flex:1 1 190px}
+html.design45 #app .catalog-controls :is(select,.search-box){width:auto;height:38px;min-width:0;background:var(--panel);border-color:var(--line)}
+html.design45 #app .catalog-controls select[hidden]{display:none}
+html.design45 #app .discover34{margin:0;padding:0}
+html.design45 #app .sources45{margin:0;color:var(--muted);font-size:13px}
+html.design45 #app .sources45 summary{cursor:pointer;width:fit-content;padding:6px 0}
+html.design45 #app .sources45[open]{margin-block:10px;padding:12px 0;border-block:1px solid var(--line)}
+.releases45{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.releases45 button{width:100%;display:flex;align-items:center;text-align:left;gap:14px;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--text);cursor:pointer}
+.releases45 button:is(:hover,:focus-visible){color:var(--pink);background:#ffffff05}
+.releases45 strong{font:550 14px/1.4 'Segoe UI';overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.releases45 time{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:12px}
+.releases45 .thumb45{display:grid;place-items:center;flex:none;width:54px;height:40px}
+.thumb45 :is(img,svg){object-fit:contain;max-width:54px;width:100%;height:40px}
+@media(max-width:1020px){.releases45{grid-template-columns:minmax(0,1fr)}}
+html.design45.rail40 #app .sidebar .nav small{display:none}
+@media(max-width:1100px){html.design45 #app .feature45{min-height:245px}html.design45 #app .feature45 h2{font-size:34px}html.design45 #app .feature45 .choices45 .btn{padding-inline:13px}}
+@media(max-height:710px){html.design45 #app .sidebar .clean-nav hr{margin-block:5px}}
+@media(max-width:950px){html.design45 #app .sidebar .nav small{display:none}}
+@media(max-width:680px){html.design45 #app .feature45{grid-template-columns:1fr}html.design45 #app .feature45 .face45{grid-area:1/1;opacity:.24}html.design45 #app .feature45 .story45{padding:24px}}
+@media(prefers-reduced-motion:reduce){html.design45 #app .tile3 .paper3 img{transition:none!important;transform:none!important}}
+html.design45[data-animations=off] #app .tile3 .paper3 img{transition:none;transform:none!important}

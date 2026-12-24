@@ -1,0 +1,22 @@
+name: Windows checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -B windows/manifest.py
+      - run: python -B -m unittest discover -s tests
+      - run: python -B windows/test_startup.py
+
+      - name: Validate release files and signed update
+        run: python -B windows/check_release.py
+      - name: Test Windows installation, repair and removal on a disposable runner
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'hhadrien09-byte/DokiShelf'
+        shell: pwsh
+        run: ./windows/Check-Hosted.ps1

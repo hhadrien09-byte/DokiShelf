@@ -1,0 +1,64 @@
+#app .design31{margin:0 0 16px}
+.design31 summary{cursor:var(--point417,pointer);color:var(--pink);font-weight:650}
+#app .design31 .row3{margin:18px 0;gap:17px;align-items:end}
+#app .row3 label.t31,.arrange31 .row3 label{display:flex;align-items:center;gap:8px}
+#app .t31 input,.arrange31 input{width:18px;height:18px;min-height:18px}
+#app .design31 input[type=color]{padding:4px;min-width:65px}
+.arrange31 label{margin-right:auto}
+.arrange31 .row3{margin:6px 0}
+html[data-theme] :is(#app,.dialog) .btn.primary,html[data-theme] #app .play-btn{color:var(--ink31,#241126);background:var(--pink)}
+html[data-theme=natsuki] :is(#app,.dialog) .btn.primary,html[data-theme=natsuki] #app .play-btn{color:white}
+html[data-font=book] body{font-family:Georgia,serif}
+html[data-font=round] body{font-family:'Trebuchet MS',sans-serif}
+html[data-font=easy] body{font-family:Verdana,sans-serif}
+html[data-density=compact] #app .content{padding-inline:1.6vw}
+html[data-density=compact] #app .topbar{height:63px}
+html[data-density=compact] #app .nav{min-height:36px;padding:6px 12px}
+html[data-density=compact] #app .shelf3{gap:9px}
+html[data-density=wide] #app .hero31{min-height:32vh}
+html[data-density=wide] #app .content{max-width:none}
+html[data-light=yes] :is(#app,.dialog) :is(input,textarea,select,.search-box,.page-tab,.mod-facts,.catalog-facts>div,.empty,.library-summary>div,.profile-text,.library-table-head,.settings-card){background:var(--panel);color:var(--text);border-color:var(--line)}
+html[data-light=yes] :is(#app,.dialog) :is(h1,h2,h3,h4,label,.row-name,.library-row,.row-name strong,.row-time,.stat-value,.library-summary strong,.sheet-story summary){color:var(--text)}
+html[data-light=yes] :is(#app,.dialog) :is(.theme-card,.feature-row,.tier-row,.tier-board,.card-caption,.row-identity,.library-table,.tier-card,.tier-name,.stat,.studio-row,.path,.mod-facts>div){background:var(--panel2);color:var(--text)}
+html[data-blur=on] :is(.paper3,.jacket31):before{content:"";position:absolute;inset:0;background:var(--art31) center/cover;filter:blur(19px);opacity:.43}
+html[data-period=night] .heroArt31{background:radial-gradient(ellipse,#443bcb40,transparent 71%)}
+html[data-period=morning] .heroArt31{background:radial-gradient(ellipse,#41bdec40,transparent 71%)}
+html[data-period=evening] .heroArt31{background:radial-gradient(ellipse,#f89b6340,transparent 71%)}
+#app .weather31{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--intensity31,.65)}
+.weather31 i{position:absolute;display:block;top:-40px;background:var(--pink);width:10px;height:6px;border-radius:90% 0 90% 0;animation:drift31 6s linear infinite}
+.weather31.rain i{background:#a1dbff;width:1px;height:24px;animation-name:rain31}
+.weather31.lights i{width:4px;height:4px;border-radius:50%;box-shadow:0 0 9px var(--pink);animation-direction:reverse}
+@keyframes drift31{from{transform:translate(50px,0) rotate(0)}to{transform:translate(-70px,500px) rotate(480deg)}}
+@keyframes rain31{to{transform:translate(-80px,500px)}}
+@keyframes in31{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html[data-animations=on] :is(.hero31,.paper31,.dialog[open],.covers31){animation:in31 .24s ease-out}
+html[data-animations=off] *{animation:none!important;transition:none!important}
+
+@media(prefers-reduced-motion:reduce){.weather31{display:none}}
+
+
+#app .weather31.snow{container-type:size;z-index:1}
+.weather31.snow i{
+ top:-7px;background:radial-gradient(circle,#fff 22%,#f1f7ffcc 48%,transparent 72%);border-radius:50%;
+ animation:fall419 12s linear infinite,sway419 4s ease-in-out infinite alternate
+}
+@keyframes fall419{
+ from{transform:translate(0,0)}
+ to{transform:translate(var(--drift),calc(100cqh + 14px))}
+}
+@keyframes sway419{
+ from{translate:calc(-1 * var(--wind)) 0}
+ to{translate:var(--wind) 0}
+}
+html[data-animations=off] .weather31.snow{display:none}
+
+/* Use native cursor painting. Leave text, dragging and zoom tools alone. */
+@media (any-pointer:fine) and (forced-colors:none){
+ html{
+  --point417:url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20width=%2228%22%20height=%2228%22%20viewBox=%220%200%2028%2028%22%3E%3Cg%20stroke=%22%23291d2c%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%3E%3Cpath%20fill=%22%23fff9f3%22%20stroke-width=%222%22%20d=%22M9%2015V4Q9%201.7%2011%201.7T13%204V10Q14.5%207.6%2017%2010Q19.5%208.6%2021%2011Q25%2010.4%2025%2014V17Q25%2021%2022%2024V26H10V24L3%2015Q2%2012%205%2012Z%22/%3E%3Cpath%20d=%22M13%2010V13M17%2010V13M21%2011V14%22%20fill=%22none%22%20stroke-width=%221.4%22/%3E%3C/g%3E%3Cpath%20fill=%22%23ed5984%22%20d=%22M16%2022C7%2016%2014%2013%2016%2016.5C18%2013%2025%2016%2016%2022%22/%3E%3C/svg%3E") 11 2, pointer;
+  cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20width=%2228%22%20height=%2228%22%20viewBox=%220%200%2028%2028%22%3E%3Cpath%20d=%22M2%202L22%2015L13%2016L17.5%2024L12.5%2026.5L8.5%2018L2%2024Z%22%20fill=%22%23fff9f3%22%20stroke=%22%23291d2c%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20fill=%22%23f06490%22%20d=%22M4.5%206.5L15%2013.5L9%2013L4.5%2018Z%22/%3E%3C/svg%3E") 2 2, default;
+ }
+ html :where(a[href],button:enabled,summary,select:enabled,input:is([type=checkbox],[type=radio]):enabled,[role=button]:not([aria-disabled=true])){cursor:var(--point417)}
+ html :where(textarea,input:is([type=search],[type=email],[type=url],[type=text],:not([type])),[contenteditable=true]){cursor:text}
+ html .choice40:has(input:disabled){cursor:not-allowed}
+}

@@ -1,0 +1,48 @@
+#ag318{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;line-height:1.55;--ag-release:#97d8d1;--ag-plan:var(--pink-light)}
+:root[data-theme=natsuki] #ag318{--ag-release:#145d5a}
+#ag318 :where(h2,h3,p){margin:0}
+#ag318 :where(p,small){color:var(--muted)}
+#ag318 :where(h2,h3):first-letter{text-transform:uppercase}
+#ag318 .ag-head,#ag318 .ag-actions,#ag318 .ag-key,#ag318 .ag-item,#ag318 .ag-row{display:flex;align-items:center;gap:10px}
+#ag318 .ag-head,#ag318 .ag-actions,#ag318 .ag-key{flex-wrap:wrap}
+#ag318 .ag-head{justify-content:space-between}
+#ag318 .ag-head h2{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em}
+#ag318 .ag-split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr);gap:16px;align-items:start}
+#ag318 .ag-panel{border:1px solid var(--line);background:var(--panel);padding:20px;border-radius:20px;min-width:0}
+#ag318 aside,#ag318 form{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#ag318 hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+#ag318 .ag-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+#ag318 .ag-grid small{margin-bottom:8px}
+#ag318 .ag-day{color:var(--text);background:var(--bg);border-radius:11px;border:1px solid transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:4px 0;min-height:59px}
+#ag318 .ag-day span{display:flex;align-items:center;gap:3px;min-height:18px}
+#ag318 .ag-day i{font:600 12px/18px "Segoe UI",sans-serif;border-radius:6px;min-width:17px}
+#ag318 .ag-plan{color:var(--ag-plan);background:color-mix(in srgb,var(--ag-plan) 13%,transparent)}
+#ag318 .ag-release{color:var(--ag-release);background:color-mix(in srgb,var(--ag-release) 13%,transparent)}
+#ag318 .ag-key{margin-top:16px;justify-content:center}
+#ag318 .ag-key span,#ag318 .ag-row span{border-radius:8px;font-size:13px;font-weight:600;padding:4px 8px}
+#ag318 .ag-day[aria-current=date] b{text-decoration:underline;text-underline-offset:3px}
+#ag318 .ag-day:hover,#ag318 .ag-day[aria-pressed=true]{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,var(--bg))}
+#ag318 .ag-item,#ag318 .ag-row{padding:7px 0;flex-wrap:wrap}
+#ag318 .ag-item{border-bottom:1px solid var(--line)}
+#ag318 .ag-item .ag-row{min-width:min(100%,260px);flex:1}
+#ag318 .ag-link{flex:1;min-width:85px;text-align:left;background:none;border:0;padding:5px;color:var(--text);font:inherit;font-weight:600}
+#ag318 .ag-link:hover{text-decoration:underline}
+#ag318 button,#ag318 strong{overflow-wrap:anywhere;white-space:normal}
+#ag318 summary{cursor:pointer;font-weight:650;font-size:16px}
+#ag318 [open] summary{margin-bottom:14px}
+#ag318 .ag-head button{min-width:40px}
+#ag318 input{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;max-width:100%;font:inherit}
+#ag318 label{display:grid;gap:6px;font-weight:600;min-width:0}
+#ag318 :is(button,input,summary):focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#ag-found{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px;max-height:300px;overflow:auto;padding:5px}
+#ag-found .btn{display:grid;gap:2px;justify-content:start;text-align:left}
+#ag-found small{font-weight:400}
+@media(max-width:1090px){#ag318 .ag-split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:660px){#ag318 .ag-panel{padding:11px}#ag318 .ag-grid{gap:2px}#ag318 .ag-day i{min-width:12px}#ag318 .ag-key{gap:4px}}
+.next318{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr));gap:13px}
+.next318 article{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px}
+.next318 button:first-child{display:grid;gap:6px;min-width:0;flex:1;background:none;color:var(--text);text-align:left;border:0;font:inherit;cursor:pointer}
+.next318 button:first-child:hover strong{text-decoration:underline}
+.next318 strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next318 small{color:var(--pink);font-weight:600}
+[data-schedule318] svg{width:17px;height:17px;vertical-align:middle;margin-right:5px}

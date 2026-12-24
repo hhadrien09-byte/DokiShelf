@@ -1,0 +1,27 @@
+#app #bell.dot3:after{content:attr(data-count);height:16px;min-width:16px;width:auto;box-sizing:border-box;line-height:16px;padding:0 4px;top:-3px;right:-5px;color:#221725;background:var(--pink);font-size:10px;font-weight:800;border-radius:20px}
+dialog:has(.inbox318){width:min(640px,95vw)}
+.inbox318{display:grid;min-width:0;gap:12px}
+.inbox318 .row3{margin:0;gap:6px;flex-wrap:wrap;display:flex;align-items:center}
+.inbox318 .row3 strong{margin-right:auto;font-size:14px}
+.inbox318 button[aria-pressed=true]{border-color:var(--pink);color:var(--text);background:color-mix(in srgb,var(--pink) 14%,transparent)}
+.inbox318 details{padding:10px 12px;border:1px solid var(--line);border-radius:11px;font-size:14px}
+.inbox318 details summary{cursor:var(--point417,pointer)}
+.inbox318 details label{display:flex;align-items:center;gap:10px;margin-top:12px}
+.inbox318 details input[type=checkbox]{width:auto}
+.inbox318 details select{width:auto}
+.inbox318 details p,.notices318>p{color:var(--muted);font-size:13px}
+.notices318{overflow:auto;max-height:43vh;min-height:80px;padding-right:6px;overscroll-behavior:contain}
+.notice318{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}
+.notice318>button:first-child{position:relative;background:none;color:var(--text);text-align:left;display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere;border:0;border-radius:8px;padding:10px 12px 10px 20px;font:inherit;cursor:var(--point417,pointer)}
+.notice318>button:first-child:before{content:'';position:absolute;left:4px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.notice318>button:first-child:hover{background:color-mix(in srgb,var(--pink) 8%,transparent)}
+.notice318>button:first-child:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.notice318 small,.notice318 span{font-size:13px;color:var(--muted)}
+.notice318.read318>button:first-child:before{background:transparent}
+.notice318.read318 strong{font-weight:500;color:var(--muted)}
+
+.inbox318 .invite13{align-items:flex-start;padding:14px 12px;border-left:3px solid var(--pink);background:color-mix(in srgb,var(--pink) 6%,transparent);border-radius:8px}
+.invite13>div{display:grid;gap:6px;flex:1}
+.invite13 span{line-height:1.45}
+.invite13 a{color:var(--pink);font-weight:600;font-size:14px;width:fit-content}
+.invite13 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
