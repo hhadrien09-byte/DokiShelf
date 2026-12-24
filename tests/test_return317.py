@@ -1,7 +1,7 @@
 import sys,unittest,tempfile,json
 from pathlib import Path
 from unittest.mock import patch,Mock
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"launcher"))
 import enhanced
 
 class ReturnTests(unittest.TestCase):

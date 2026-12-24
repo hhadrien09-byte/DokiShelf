@@ -5,8 +5,8 @@ import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode=True
 import addon
-src = Path(__file__).resolve().parents[1]
-tools = src/"windows"
+tools = Path(__file__).resolve().parent
+src = tools.parent/"launcher"
 out = Path(sys.argv[1]).resolve() if len(sys.argv)>1 else src.parent/"out"
 cache = Path(sys.argv[2]).resolve() if len(sys.argv)>2 else src.parent/"cache"
 for d in (out,cache):

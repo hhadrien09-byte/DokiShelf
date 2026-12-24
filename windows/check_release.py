@@ -1,9 +1,9 @@
 from pathlib import Path
 import sys,hashlib,zipfile,json,os
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[1]/"launcher"
 sys.path.insert(0,str(root))
 import updater as u
-web=root/'docs'
+web=root.parent/'docs'
 feed=web/'updates'
 downloads=web/'downloads'
 meta=json.loads((feed/'release.json').read_bytes())

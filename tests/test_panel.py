@@ -1,6 +1,6 @@
 import sys,unittest,tempfile
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"launcher"))
 import doki_panel as panel
 class PanelTest(unittest.TestCase):
  def setUp(self):

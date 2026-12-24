@@ -1,10 +1,10 @@
 # Construction Windows x64
 
-Depuis le dossier source contenant app.py, sous Windows 10 ou 11 x64 avec
+Depuis la racine du dépôt contenant le dossier launcher, sous Windows 10 ou 11 x64 avec
 .NET Framework 4.8 (WPF et csc.exe) et Python 3.11+ pour le développement,
 lancer dans PowerShell
 
-    py -3 windows/build.py ../out ../cache
+    py -3 windows/build.py out cache
 
 Seule la machine de compilation requiert Python. Le script télécharge dans
 le cache les archives CPython embarqué, WebView2 et WiX Toolset SDK par HTTPS puis
@@ -78,7 +78,7 @@ Pour vérifier l’image physique extraite par Windows Installer, activer
 cette option dans le processus de compilation uniquement.
 
     $env:DOKISHELF_CHECK_MSI_IMAGE='1'
-    py -3 windows/build.py ../out ../cache
+    py -3 windows/build.py out cache
     Remove-Item Env:DOKISHELF_CHECK_MSI_IMAGE
 
 Le test exécute msiexec /a dans un dossier temporaire où une sauvegarde

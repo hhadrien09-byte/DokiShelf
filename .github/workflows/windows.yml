@@ -11,7 +11,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python -B windows/manifest.py
-      - run: python -B -m unittest discover -s tests
+      - run: python -B -m unittest discover -s ../tests
+        working-directory: launcher
       - run: python -B windows/test_startup.py
 
       - name: Validate release files and signed update

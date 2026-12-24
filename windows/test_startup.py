@@ -2,7 +2,7 @@
 from pathlib import Path
 import io, sys, os, unittest
 from unittest.mock import patch, Mock
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"launcher"))
 import app
 
 @unittest.skipUnless(os.name=="nt","Windows UI")

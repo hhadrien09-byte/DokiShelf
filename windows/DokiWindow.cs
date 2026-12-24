@@ -237,6 +237,33 @@ sealed class DokiWindow : ShelfFrame {
             else if(alert==0&&playing)Align();
         }catch(Exception e){Debug.WriteLine(e);}
     }
+    bool gameForeground;
+    long restoreInputsUntil;
+    long retryInputAt;
+    void QueueInputRestore(){
+        gameForeground=false;
+        restoreInputsUntil=0;
+        shortcut.Interval=16;
+    }
+    void RestoreInputAfterSwitch(IntPtr front){
+        if(!playing||mini||openingPanel||dragSizing||fullscreen.Switching||
+           front!=Handle||!stage.Visible||!overlay.Attached){
+            gameForeground=false;
+            return;
+        }
+        long now=clock.ElapsedMilliseconds;
+        if(!gameForeground){
+            gameForeground=true;
+            restoreInputsUntil=now+800;
+            retryInputAt=now;
+        }
+        if(now>restoreInputsUntil||now<retryInputAt)return;
+        // Let Alt+Tab and WinForms activation finish. WebView2 can briefly
+        // take focus back after the host's Activated event.
+        if(GetAsyncKeyState((int)Keys.Menu)<0)return;
+        retryInputAt=now+65;
+        overlay.RestoreInput(Handle,stage,web);
+    }
     void CheckShortcut(){
         // Idle background windows need no 60 Hz keyboard polling. Keep the
         // short cadence for native gameplay, initial attachment and F11.
@@ -255,6 +282,7 @@ sealed class DokiWindow : ShelfFrame {
         // Do not wait for the slow catalogue timer once the child is gone.
         if((playing||mini)&&overlay.Active&&!overlay.Attached&&!reading&&clock.ElapsedMilliseconds>=nextCheck){UpdateGames();return;}
         var front=GetForegroundWindow();
+        RestoreInputAfterSwitch(front);
         if(front!=Handle&&!IsChild(Handle,front))return;
         bool tab=playing&&Pressed(bindings.Panel);
         bool shot=playing&&Pressed(bindings.Shot);
@@ -379,6 +407,7 @@ sealed class DokiWindow : ShelfFrame {
         }catch{}
     }
     void ShowWeb(){
+        gameForeground=false;
         playing=false;
         // The WebView stays rendered behind the game. Do not touch the frame
         // or the child size during library / game / game-exit transitions.
@@ -421,7 +450,7 @@ sealed class DokiWindow : ShelfFrame {
         overlay.Fit(stage.ClientSize);
         stage.BringToFront();
         if(!stage.Visible)stage.Show();
-        playing=true;ReportGame();
+        playing=true;QueueInputRestore();ReportGame();
         Activate();overlay.Focus();
         held=false;shortcut.Start();
     }
@@ -891,7 +920,8 @@ sealed class DokiWindow : ShelfFrame {
         ResizeEnd+=delegate {dragSizing=false;Align();if(!playing&&overlay.Attached)WakeMonitor();};
         stage.Resize+=delegate {Align();};
         Resize+=delegate {HideMini();Align();NotifyState();};
-        Activated+=delegate {shortcut.Interval=16;if(playing)overlay.Focus();};
+        Deactivate+=delegate {gameForeground=false;};
+        Activated+=delegate {QueueInputRestore();};
         Shown+=Open;
         FormClosing+=(s,e)=>{
             // A cancelled close must leave the running child attached. Only

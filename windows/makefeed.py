@@ -2,14 +2,14 @@
 import sys,json,base64,os,tempfile,subprocess
 from pathlib import Path
 w=Path(__file__).resolve().parent
-sys.path.insert(0,str(w.parent))
+sys.path.insert(0,str(w.parent/"launcher"))
 import updater as u
 def sign(package,out):
     raw=package.read_bytes()
     result=u.validate_archive(raw)
     if result["version"]!=u.VERSION:raise ValueError("Unexpected version")
     for name,value in result["entries"].items():
-        if (w.parent/name).read_bytes()!=value:raise ValueError("Source mismatch: "+name)
+        if (w.parent/"launcher"/name).read_bytes()!=value:raise ValueError("Source mismatch: "+name)
     digest=u.sha(raw)
     with tempfile.TemporaryDirectory() as d:
         payload=Path(d)/'release.bin'

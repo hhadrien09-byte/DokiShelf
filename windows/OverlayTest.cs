@@ -123,7 +123,8 @@ class Fake : Form {
             Application.Run(fake);return 0;
         }
         var game=Process.Start(Application.ExecutablePath,"--fake "+args[0]);
-        var dock=new GameOverlay();
+        IntPtr foreground=IntPtr.Zero;
+        var dock=new GameOverlay(()=>foreground);
         var host=new HostFixture{Opacity=0,ShowInTaskbar=false,Size=new Size(780,600)};
         var panel=new GamePanel{Dock=DockStyle.Fill};
         host.Controls.Add(panel);host.Show();
@@ -258,6 +259,26 @@ class Fake : Form {
                    host.ClientSize!=host.Bounds.Size||!dock.Attached)return 11;
                 dock.Focus();
                 if(GetFocus()!=window)return 19;
+                // Simulate foreground switch and a late browser focus change.
+                using(var browser=new TextBox()){
+                    foreground=IntPtr.Zero;
+                    host.Controls.Add(browser);
+                    Application.DoEvents();
+                    browser.Focus();
+                    if(dock.RestoreInput(host.Handle,panel,browser))return 101;
+                    foreground=host.Handle;
+                    if(GetFocus()!=browser.Handle)return 102;
+                    for(int pass=0;pass<4;pass++){
+                        browser.Focus();
+                        if(!dock.RestoreInput(host.Handle,panel,browser)||GetFocus()!=window)return 103;
+                        if(!dock.RestoreInput(host.Handle,panel,browser)||GetFocus()!=window)return 104;
+                    }
+                    panel.Hide();browser.Focus();
+                    if(dock.RestoreInput(host.Handle,panel,browser)||GetFocus()!=browser.Handle)return 105;
+                    panel.Show();panel.BringToFront();
+                    if(!dock.RestoreInput(host.Handle,panel,browser)||GetFocus()!=window)return 106;
+                    Console.WriteLine("PASS input recovery, late focus, hidden game and foreground guard");
+                }
                 if(!fullscreen.CheckF11(true)||fullscreen.Active||!dock.Attached||GameOverlay.GetParent(window)!=parent)return 15;
                 dock.Fit(panel.ClientSize);dock.Focus();
                 if(GetFocus()!=window)return 20;

@@ -1,7 +1,7 @@
 import tempfile,unittest,zipfile,threading,sys,json,time
 from pathlib import Path
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"launcher"))
 import app,doki_storage44 as storage,doki_v26 as studio
 
 class ParallelRemoval(unittest.TestCase):

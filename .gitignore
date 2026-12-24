@@ -1,10 +1,10 @@
-/Bibliotheque/
-/.dokishelf-updates/
-/runtime/
-/desktop/
+/launcher/Bibliotheque/
+/launcher/.dokishelf-updates/
+/launcher/runtime/
+/launcher/desktop/
 /out/
 /cache/
-/update.json
+/launcher/update.json
 __pycache__/
 *.pyc
 *.log
@@ -17,7 +17,7 @@ __pycache__/
 *.key
 .env*
 
-/.dokishelf-feed/
+/launcher/.dokishelf-feed/
 *.p12
 *.cer
 *.dmp

@@ -268,6 +268,31 @@ sealed class GameOverlay {
         // Ask this particular child only. A refusal or a prompt belongs to the game.
         return Matches(id,pid,root)&&PostMessage(target,0x0010,IntPtr.Zero,IntPtr.Zero);
     }
+    [DllImport("user32.dll")] static extern IntPtr GetFocus();
+    [DllImport("user32.dll")] static extern IntPtr GetCapture();
+    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern bool IsChild(IntPtr parent,IntPtr child);
+    [DllImport("user32.dll")] static extern bool IsWindowEnabled(IntPtr hwnd);
+    [DllImport("user32.dll")] static extern bool ReleaseCapture();
+    [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
+    readonly Func<IntPtr> foreground;
+    public GameOverlay():this(GetForegroundWindow){}
+    internal GameOverlay(Func<IntPtr> current){foreground=current;}
+    public bool RestoreInput(IntPtr owner,Panel panel,Control browser){
+        if(owner==IntPtr.Zero||foreground()!=owner||!panel.Visible||!panel.Enabled||
+           !Attached||!IsChild(panel.Handle,target)||!IsWindowVisible(target)||
+           !IsWindowEnabled(target)||IsHungAppWindow(target))return false;
+        // Only release stale capture on the browser, never a game drag.
+        var captured=GetCapture();
+        if(captured!=IntPtr.Zero&&browser.IsHandleCreated&&
+           (captured==browser.Handle||IsChild(browser.Handle,captured))&&
+           GetAsyncKeyState(1)>=0&&GetAsyncKeyState(2)>=0&&GetAsyncKeyState(4)>=0)ReleaseCapture();
+        var focused=GetFocus();
+        if(focused==target||IsChild(target,focused))return true;
+        if(foreground()!=owner||!Attached)return false;
+        SetFocus(target);
+        return GetFocus()==target;
+    }
     public void Focus(){if(Attached&&!IsHungAppWindow(target))SetFocus(target);}
     public bool Fit(Size area){
         if(!Attached||IsHungAppWindow(target)||area.Width<=0||area.Height<=0)return false;
