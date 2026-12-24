@@ -1,0 +1,46 @@
+name: Build Windows from source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'launcher/**'
+      - 'windows/**'
+      - '.github/workflows/build-windows.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'hhadrien09-byte/DokiShelf'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile desktop, run focus tests and verify MSI payload
+        shell: pwsh
+        env:
+          DOKISHELF_CHECK_MSI_IMAGE: '1'
+        run: |
+          python -B windows/build.py out cache
+      - name: Wrap MSI with Microsoft-signed WebView2 bootstrapper
+        shell: pwsh
+        run: |
+          $bootstrap = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+          Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $bootstrap
+          ./windows/setup.ps1 -PackageDir out -Bootstrap $bootstrap -OutputDir out
+          $files = Get-ChildItem out -File | Sort-Object Name
+          $lines = foreach ($file in $files) {
+            (Get-FileHash $file.FullName).Hash.ToLowerInvariant() + '  ' + $file.Name
+          }
+          $lines | Set-Content out/SHA256SUMS.txt -Encoding ascii
+          "Source commit $env:GITHUB_SHA" | Set-Content out/BUILD.txt
+          "Microsoft WebView2 bootstrapper SHA256 $((Get-FileHash $bootstrap).Hash)" | Add-Content out/BUILD.txt
+          'Unsigned test build. Do not distribute as a signed release.' | Add-Content out/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-unsigned-${{ github.sha }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
