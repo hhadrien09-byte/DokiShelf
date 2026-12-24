@@ -29,7 +29,8 @@ class UpdateTests(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root=Path(tmp.name)
+        # Match Updater's canonical path even when Windows TEMP uses an 8.3 alias.
+        self.root=Path(tmp.name).resolve()
         self.library=self.root/"Bibliotheque"/"mods"/"sample"/"game"/"saves"/"persistent"
         self.library.parent.mkdir(parents=True)
         self.library.write_bytes(b"personal")
