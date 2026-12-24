@@ -16,9 +16,9 @@ def scan(z,kind):
     if len(z.infolist())>25000:
         raise ValueError('Trop de fichiers.')
     for e in z.infolist():
-        n=e.filename
+        n=e.orig_filename
         if not isinstance(n,text):
-            n=n.decode('cp437')
+            n=n.decode('utf8' if e.flag_bits&0x800 else 'cp437')
         if n.startswith('__MACOSX/') or n.endswith('/'): continue
         n=unicodedata.normalize('NFC',n)
         if ('\\' in n or ':' in n or any(v in ('','.','..') for v in n.split('/'))
