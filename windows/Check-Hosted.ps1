@@ -48,7 +48,7 @@ $save=Join-Path $testDir 'save.dat'
 $marker=[guid]::NewGuid().ToString()
 Set-Content -LiteralPath $save -Value $marker
 $check=$assembly.GetType("Setup").GetMethod("CheckExisting",[Reflection.BindingFlags]'Static,NonPublic')
-$check.Invoke($null,@($folder))
+$check.Invoke($null,[string[]]@($folder))
 Invoke-DokiMsi '/i' 'candidate.msi' 'upgrade'
 Assert-DokiInstalled '4.6.0-beta.15'
 if((Get-Content -LiteralPath $save) -ne $marker){throw 'Upgrade modified save data'}
