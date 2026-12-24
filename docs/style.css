@@ -68,8 +68,3 @@ dialog.reader{width:min(980px,94%);max-width:100%;padding:0;max-height:92dvh;bac
 .rec-list a,.facts,.synopsis,.rec-list{min-width:0}.reader{overflow-wrap:anywhere}.reader dd{min-width:0}@media(max-width:780px){.reader-grid,.rec-list{grid-template-columns:minmax(0,1fr)}}
 
 .site-help a{display:inline-block;margin-right:18px}.reader .site-help p{margin:5px 0 8px;font-size:15px}.reader .mod-label strong{white-space:nowrap}.reader .byline{overflow-wrap:anywhere}
-
-#mosaic{width:53%;display:block;right:-4%;mask-image:none;transform:translateY(-46%) rotate(-4deg);opacity:1}
-#mosaic img{border-radius:13px;border:1px solid #49414f;box-shadow:0 12px 40px #09091280;aspect-ratio:auto}
-@media(max-width:900px){#mosaic{width:45%;right:-2%}}
-@media(max-width:780px){#mosaic{display:none}.intro{max-width:92%}}

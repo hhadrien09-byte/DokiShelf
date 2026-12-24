@@ -5,7 +5,7 @@ const wall='sheet-storm sheet-everlasting-remastered sheet-vigilante sheet-longe
 function icon(id){
  const img=new Image();img.alt='';img.src=ICONS[id]?'data:image/webp;base64,'+ICONS[id]:'missing.svg';img.onerror=()=>{img.onerror=null;img.src='missing.svg'};return img
 }
-
+for(const id of wall)$('#mosaic').append(icon(id));
 const clean=v=>String(v||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const display=new Intl.DisplayNames(['en'],{type:'language'});
 const fields=['characters','genres','status','length','language','link'];

@@ -2,7 +2,7 @@
 
 Independent Windows launcher for Doki Doki Literature Club mods. Unaffiliated with Team Salvato. The 4.6.0-beta.14 source tree contains neither DDLC nor any mods, player libraries, saves or compiled dependencies.
 
-The review build uses an original book symbol. This distribution candidate omits embedded mod images, summaries and catalog notes. The catalog still includes third-party metadata and public links. Check attribution and permissions before distributing it.
+The website displays 620 mod illustrations and 685 descriptions across 926 listings. The public Windows package uses the book symbol and omits embedded third-party mod artwork, summaries and notes. See [credits and corrections](https://hhadrien09-byte.github.io/DokiShelf/policy.html#credits).
 
 [Download DokiShelf](https://hhadrien09-byte.github.io/DokiShelf/#download) · [Discord support](https://discord.gg/T9FUtDyJav) · [Code signing policy](https://hhadrien09-byte.github.io/DokiShelf/policy.html#signing)
 
