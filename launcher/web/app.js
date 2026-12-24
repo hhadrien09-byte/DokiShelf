@@ -17,7 +17,7 @@ function toast(message,error=false){
 // Read the same no-store bootstrap as a new window, without evaluating it.
 let sessionToken=TOKEN,renewal=null;
 // A second window can still be connected to the previous front-end.
-const interfaceVersion468='4.6.0-beta.14';
+const interfaceVersion468='4.6.0-beta.15';
 let reloadScheduled468=false;
 function reloadWhenIdle468(){
  if(reloadScheduled468)return;

@@ -71,7 +71,7 @@ class UpdateTests(unittest.TestCase):
         return self.worker.work/("backup-"+key)
 
     def test_from_beta_and_newer(self):
-        self.assertEqual(u.VERSION,"4.6.0-beta.14")
+        self.assertEqual(u.VERSION,"4.6.0-beta.15")
         with self.assertRaises(ValueError):u.validate_archive(package("3.1.0-beta.9"))
         self.scheduled()
         row=self.worker.apply_pending()

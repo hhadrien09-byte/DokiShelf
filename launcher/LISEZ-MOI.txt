@@ -1,10 +1,10 @@
-DokiShelf 4.6.0-beta.14 | Bêta locale non signée / Unsigned local beta
+DokiShelf 4.6.0-beta.15 | Bêta locale non signée / Unsigned local beta
 Projet indépendant de fans, sans affiliation avec Team Salvato.
 Independent fan launcher, unaffiliated with Team Salvato.
 
 FRANÇAIS
 Première installation sous Windows x64
-Lance DokiShelf-Setup-4.6.0-beta.14-x64.exe. Python est inclus. Si WebView2
+Lance DokiShelf-Setup-4.6.0-beta.15-x64.exe. Python est inclus. Si WebView2
 manque, sa mise en place nécessite Internet. Les raccourcis sont créés
 sur le Bureau et dans Démarrer. Le jeu et les mods sont à ajouter séparément.
 
@@ -30,7 +30,7 @@ désactive les vérifications en ligne du lanceur.
 
 ENGLISH
 First installation on Windows x64
-Run DokiShelf-Setup-4.6.0-beta.14-x64.exe. Python is bundled. Installing
+Run DokiShelf-Setup-4.6.0-beta.15-x64.exe. Python is bundled. Installing
 WebView2 requires Internet access if missing. The installer creates
 Desktop and Start menu shortcuts. Add the base game and mods separately.
 

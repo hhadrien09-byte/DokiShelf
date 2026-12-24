@@ -1,2 +1,2 @@
-87792cdd99f8e604d57a5bd2064ed342d67b4502add6f80bc1fe07c3dd801b96  DokiShelf-4.6.0-beta.14-x64-Portable.zip
-5f9f2fa931244369a0a017e48a6eeeab05b1453b93bfc4545725407831ca089b  DokiShelf-Setup-4.6.0-beta.14-x64.exe
+ffcbcb30ac9ae79bf359d4e250552edd53e09e6d82f410a1d5d13818e7cdb8bd  DokiShelf-4.6.0-beta.15-x64-Portable.zip
+a46962fb3b0bb0a6d89931a746661b5ade63cdaba77d32b692331885fbb7398b  DokiShelf-Setup-4.6.0-beta.15-x64.exe

@@ -1,4 +1,4 @@
-DokiShelf 4.6.0-beta.14 | Windows 10/11 x64 | Prépublication / Preview
+DokiShelf 4.6.0-beta.15 | Windows 10/11 x64 | Prépublication / Preview
 
 FR
 Le MSI installe DokiShelf dans %LOCALAPPDATA%\Programs\DokiShelf pour votre
@@ -46,7 +46,7 @@ Depuis un ancien MSI, fermez DokiShelf et les jeux avant de lancer le nouveau
 MSI. Gardez une copie séparée de Bibliotheque pendant la mise à niveau.
 Le complément Desktop-Setup ajoute un hôte Windows lorsque le dossier desktop
 est absent. Versions reconnues : 3.1.0-beta.7 à beta.9, 3.2.0, 3.2.1, 3.3.0-beta.1, 3.4.0-beta.1, 3.5.0-beta.1, 3.6.0-beta.1, 4.0.0-beta.1, 4.1.0-beta.1, 4.1.0-beta.2, 4.1.0-beta.3, 4.1.0-beta.4, 4.1.0-beta.5, 4.1.0-beta.6, 4.1.0-beta.7, 4.1.0-beta.8, 4.1.0-beta.9, 4.2.0-beta.1 à 5, 4.3.0-beta.1, 4.4.0-beta.1, 4.4.0-beta.2
-et 4.6.0-beta.14.
+et 4.6.0-beta.15.
 Il ne remplace ni une version MSI ni un hôte natif existant.
 Cette prépublication ne porte pas de signature Authenticode.
 
@@ -91,7 +91,7 @@ installing, repairing or uninstalling. For an MSI upgrade, close the
 launcher and games first. Keep a separate backup of Bibliotheque.
 Desktop-Setup adds the native host if there is no desktop directory.
 Supported versions include 3.1.0-beta.7 to beta.9, 3.2.0, 3.2.1, 3.3.0-beta.1, 3.4.0-beta.1, 3.5.0-beta.1, 3.6.0-beta.1, 4.0.0-beta.1, 4.1.0-beta.1, 4.1.0-beta.2, 4.1.0-beta.3, 4.1.0-beta.4, 4.1.0-beta.5, 4.1.0-beta.6, 4.1.0-beta.7, 4.1.0-beta.8, 4.1.0-beta.9, 4.2.0-beta.1 to 5, 4.3.0-beta.1, 4.4.0-beta.1, 4.4.0-beta.2
-and 4.6.0-beta.14. It does
+and 4.6.0-beta.15. It does
 not replace an MSI or an existing native host. This preview is unsigned.
 
 Microsoft WebView2 SDK 1.0.4402.50

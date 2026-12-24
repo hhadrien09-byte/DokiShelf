@@ -8,8 +8,8 @@ using System.Diagnostics;
 using System.Collections.Generic;
 [assembly:AssemblyTitle("DokiShelf Desktop")]
 [assembly:AssemblyProduct("DokiShelf")]
-[assembly:AssemblyVersion("4.6.0.14")]
-[assembly:AssemblyInformationalVersion("4.6.0-beta.14")]
+[assembly:AssemblyVersion("4.6.0.15")]
+[assembly:AssemblyInformationalVersion("4.6.0-beta.15")]
 class DesktopSetup {
     static bool fr=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="fr";
     static string T(string f,string e){return fr?f:e;}
@@ -21,9 +21,9 @@ class DesktopSetup {
         string root=Path.GetFullPath(folder);
         Check(root);
         foreach(var name in new[]{"app.py","updater.py","web","web/index.html"})Check(Path.Combine(root,name));
-        if(!Regex.IsMatch(File.ReadAllText(Path.Combine(root,"updater.py")),@"(?m)^VERSION\s*=\s*[""'](?:3\.(?:1\.0-beta\.[789]|2\.[01]|[3456]\.0-beta\.1)|4\.4\.0-beta\.2|4\.6\.0-beta\.(?:[23456789]|10|11|12|13|14)|4\.[0123456]\.0-beta\.1|4\.1\.0-beta\.[23456789]|4\.2\.0-beta\.[2345])[""']") ||
+        if(!Regex.IsMatch(File.ReadAllText(Path.Combine(root,"updater.py")),@"(?m)^VERSION\s*=\s*[""'](?:3\.(?:1\.0-beta\.[789]|2\.[01]|[3456]\.0-beta\.1)|4\.4\.0-beta\.2|4\.6\.0-beta\.(?:[23456789]|10|11|12|13|14|15)|4\.[0123456]\.0-beta\.1|4\.1\.0-beta\.[23456789]|4\.2\.0-beta\.[2345])[""']") ||
            !File.ReadAllText(Path.Combine(root,"app.py")).Contains("DokiWindow.exe"))
-            throw new InvalidDataException(T("Version incompatible. Appliquez d’abord la mise à jour 4.6.0-beta.14.","Unsupported version. Apply the 4.6.0-beta.14 update first."));
+            throw new InvalidDataException(T("Version incompatible. Appliquez d’abord la mise à jour 4.6.0-beta.15.","Unsupported version. Apply the 4.6.0-beta.15 update first."));
         string launcher=Path.Combine(root,"DokiShelf.exe");
         string runtime=Path.Combine(root,"runtime");
         if(File.Exists(launcher)){

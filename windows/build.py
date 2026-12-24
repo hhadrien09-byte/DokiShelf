@@ -49,7 +49,7 @@ def build(tmp):
         shutil.copyfile(sdk/part,desktop/Path(part).name)
     (runtime/"python314._pth").write_text("python314.zip\n.\n..\n",encoding="ascii")
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest["version"]!="4.6.0-beta.14":
+    if manifest["version"]!="4.6.0-beta.15":
         raise ValueError("Mismatch Windows and updater.VERSION")
     for name in [*manifest["files"],"update.json"]:
         target=stage/name
@@ -61,8 +61,8 @@ def build(tmp):
     fw=Path(os.environ["SystemRoot"])/"Microsoft.NET/Framework64/v4.0.30319"
     csc=fw/"csc.exe"
     os.chdir(tmp)
-    run(csc,"/nologo","/lib:"+str(fw/"WPF"),"/r:PresentationCore.dll,WindowsBase.dll,System.Xaml.dll",tools/"RenderIcon.cs")
-    run(tmp/"RenderIcon.exe",stage/"web/logo.svg","DokiShelf.ico")
+    # Use the same seven artwork sizes in the launcher, taskbar, installer and shortcuts.
+    shutil.copyfile(tools/"DokiShelf.ico","DokiShelf.ico")
     run(csc,"/nologo","/target:winexe","/platform:x64","/win32icon:DokiShelf.ico",
         "/out:DokiShelf/DokiShelf.exe","/r:System.Windows.Forms.dll",tools/"Launcher.cs")
     run(csc,"/nologo","/target:winexe","/platform:x64","/win32icon:DokiShelf.ico",
@@ -77,7 +77,7 @@ def build(tmp):
     sign(desktop/"DokiWindow.exe")
     wix=ET.Element("Wix",xmlns="http://wixtoolset.org/schemas/v4/wxs")
     sub=ET.SubElement
-    pkg=sub(wix,"Package",Name="DokiShelf 4.6.0-beta.14",Manufacturer="DokiShelf",Scope="perUser",Version="4.6.0.14",
+    pkg=sub(wix,"Package",Name="DokiShelf 4.6.0-beta.15",Manufacturer="DokiShelf",Scope="perUser",Version="4.6.0.15",
             UpgradeCode="D33EAC03-C9BA-45CF-B0BC-1DE77E292A4E",Language="1033")
     sub(pkg,"MajorUpgrade",Schedule="afterInstallInitialize",AllowSameVersionUpgrades="yes",DowngradeErrorMessage="A newer DokiShelf is already installed.")
     sub(pkg,"MediaTemplate",EmbedCab="yes")
@@ -108,14 +108,14 @@ def build(tmp):
     sub(desk,"RegistryValue",Root="HKCU",Key=r"Software\DokiShelf",Name="DesktopLink",Type="integer",Value="1",KeyPath="yes")
     sub(feature,"ComponentRef",Id="DesktopLink")
     ET.ElementTree(wix).write("setup.wxs")
-    name="DokiShelf-4.6.0-beta.14-x64"
+    name="DokiShelf-4.6.0-beta.15-x64"
     run(tmp/"wix/tools/net472/x64/wix.exe","build","setup.wxs","-arch","x64","-pdbtype","none","-o",name+".msi")
     sign(name+".msi")
     run(tmp/"wix/tools/net472/x64/wix.exe","msi","decompile",name+".msi","-x","payload","-o","check.wxs")
     tree=ET.parse("check.wxs")
     assert len(tree.findall(".//{*}Shortcut"))==2
     package=tree.find("./{*}Package")
-    assert package.get("Scope")=="perUser" and package.get("Version")=="4.6.0.14"
+    assert package.get("Scope")=="perUser" and package.get("Version")=="4.6.0.15"
     assert package.get("UpgradeCode").strip("{}").upper()=="D33EAC03-C9BA-45CF-B0BC-1DE77E292A4E"
     assert not tree.findall(".//{*}RemoveFile") and not tree.findall(".//{*}CustomAction")
     assert all(x.get("Name","").casefold()!="bibliotheque" for x in tree.findall(".//{*}Directory"))

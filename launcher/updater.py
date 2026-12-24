@@ -13,7 +13,7 @@ import uuid
 import zipfile
 from pathlib import Path, PurePosixPath
 
-VERSION="4.6.0-beta.14"
+VERSION="4.6.0-beta.15"
 MAX_PACKAGE=64*1024**2
 MAX_EXPANDED=80*1024**2
 MANIFEST="update.json"

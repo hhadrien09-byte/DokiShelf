@@ -8,10 +8,10 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("DokiShelf Setup")]
 [assembly: AssemblyProduct("DokiShelf")]
-[assembly: AssemblyVersion("4.6.0.14")]
-[assembly: AssemblyInformationalVersion("4.6.0-beta.14")]
+[assembly: AssemblyVersion("4.6.0.15")]
+[assembly: AssemblyInformationalVersion("4.6.0-beta.15")]
 class Setup {
-    const string Title="DokiShelf 4.6 · Beta 14";
+    const string Title="DokiShelf 4.6 · Beta 15";
     static string T(string fr,string en){return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="fr"?fr:en;}
     static bool WebView(){
         foreach(string root in new[]{@"HKEY_CURRENT_USER\SOFTWARE\",@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\"}){
@@ -44,7 +44,7 @@ class Setup {
             }
         }
         // Only accept known prior builds and the current build of this edition.
-        if(digest!="180097f11fff200b4827797de8eeddce9c46833da2c126b66cfb5248795cad14" && digest!="3fd4be9014521ffc82dc35e4b06353f50f08a13173bd3cb6160a0071db57906c" && digest!="89dbd6e0b4225d690bbc5d4cfed54dde08eec0edb1f24ff6372c87679be1353b")
+        if(digest!="512add4961462531c76f9156d3cb5e261595693e5bf5ed285f67ae38dd51a750" && digest!="180097f11fff200b4827797de8eeddce9c46833da2c126b66cfb5248795cad14" && digest!="3fd4be9014521ffc82dc35e4b06353f50f08a13173bd3cb6160a0071db57906c" && digest!="89dbd6e0b4225d690bbc5d4cfed54dde08eec0edb1f24ff6372c87679be1353b")
             throw new IOException(T("Version ou édition différente. Installation annulée pour protéger ta bibliothèque.","Different version or edition. Setup stopped to protect your library."));
         string marker=Path.Combine(root,"Bibliotheque",".dokishelf-running.lock");
         if(File.Exists(marker)){

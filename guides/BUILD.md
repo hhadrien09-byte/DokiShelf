@@ -18,7 +18,7 @@ du MSI uniquement. Il ne fait pas partie du logiciel installé.
 * Générer update.json dans le répertoire temporaire, valider le ZIP en mémoire et vérifier à nouveau
   les empreintes des fichiers copiés. Déclarer les nouveaux éléments
   indispensables dans updater.REQUIRED avant la construction.
-* Rendre les tracés de web/logo.svg en ICO à sept résolutions. Ce rendu
+* Copier windows/DokiShelf.ico et vérifier les sept tailles PNG dans les exécutables. Utiliser le même logo rond pour docs/DokiShelf.png et launcher/web/logo.svg.
   accepte un PNG carré embarqué dans le SVG ou les tracés de la grille historique de 64 unités. Les sept PNG de l’ICO sont vérifiés dans les trois exécutables.
 * Compiler le lanceur .NET, vérifier les imports CPython embarqués, produire
   le MSI, extraire sa charge utile pour la comparer octet par octet au
@@ -38,7 +38,7 @@ la relance native et le démarrage explicite avec --browser, les restrictions de
 la réparation et la désinstallation avec bibliothèque réelle sauvegardée.
 Vérifier le maintien de cette bibliothèque et des sauvegardes Ren'Py.
 La comparaison du MSI décompressé ne couvre pas ces scénarios.
-Le MSI emploie la version numérique 4.6.0.14 et autorise la réinstallation
+Le MSI emploie la version numérique 4.6.0.15 et autorise la réinstallation
 pour cette même version. Conserver UpgradeCode et augmenter la version MSI
 pour les futures livraisons. Mettre à jour aussi Launcher.cs, build.py,
 WINDOWS.txt et updater.VERSION. Auditer les droits de redistribution,

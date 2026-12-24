@@ -12,8 +12,8 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyTitle("DokiShelf")]
 [assembly:AssemblyProduct("DokiShelf")]
-[assembly:AssemblyVersion("4.6.0.14")]
-[assembly:AssemblyInformationalVersion("4.6.0-beta.14")]
+[assembly:AssemblyVersion("4.6.0.15")]
+[assembly:AssemblyInformationalVersion("4.6.0-beta.15")]
 sealed class DokiWindow : ShelfFrame {
     readonly Uri local;
     readonly bool probe;

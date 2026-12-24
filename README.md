@@ -19,7 +19,9 @@
 2. Keep a clean copy of [Doki Doki Literature Club](https://ddlc.moe/) for mods that require the original game. Finish the original story first.
 3. Pick a mod in **Discover** and choose **Install in DokiShelf**. The installer registers website links and adds shortcuts to the desktop and Start menu.
 
-> **Beta 14** · The Windows installer is unsigned. Keep Windows security protections enabled. Check the [file hashes](docs/downloads/SHA256SUMS.txt) and review a mod’s original release before running it. The launcher’s update signature covers DokiShelf updates only.
+> **Beta 15** · The Windows installer is unsigned. Keep Windows security protections enabled. Check the [file hashes](docs/downloads/SHA256SUMS.txt) and review a mod’s original release before running it. The launcher’s update signature covers DokiShelf updates only.
+
+**Upgrading from beta 14?** Run the new installer with DokiShelf closed to get the round Windows icon and the Alt+Tab fix. In-app updates refresh the interface but cannot replace the Windows executables.
 
 ## Your library
 

@@ -5,8 +5,8 @@ using System.Windows.Forms;
 using System.Reflection;
 [assembly:AssemblyTitle("DokiShelf")]
 [assembly:AssemblyProduct("DokiShelf")]
-[assembly:AssemblyVersion("4.6.0.14")]
-[assembly:AssemblyInformationalVersion("4.6.0-beta.14")]
+[assembly:AssemblyVersion("4.6.0.15")]
+[assembly:AssemblyInformationalVersion("4.6.0-beta.15")]
 class Launcher {
     [STAThread] static int Main(string[] args) {
         try {

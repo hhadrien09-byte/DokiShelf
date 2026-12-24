@@ -13,7 +13,7 @@ raw=(feed/(meta['sha256']+'.zip')).read_bytes()
 assert u.sha(raw)==meta['sha256']
 data=u.validate_archive(raw)
 assert data['version']==u.VERSION
-with zipfile.ZipFile(next(downloads.glob('*Portable.zip'))) as portable:
+with zipfile.ZipFile(next(downloads.glob('*'+u.VERSION+'*Portable.zip'))) as portable:
  assert portable.testzip() is None
  for name,blob in data['entries'].items():
     assert (root/name).read_bytes()==blob==portable.read('DokiShelf/'+name),name
@@ -45,3 +45,13 @@ for line in lines:
  assert digest==u.sha((downloads/name).read_bytes())
 print('PASS public update signature, hashes, portable files, notices and catalog')
 
+
+import struct
+icon=(root.parent/'windows/DokiShelf.ico').read_bytes()
+assert base64.b64decode((root/'web/logo.svg').read_text('utf8').split('base64,',1)[1].split('"')[0])==(web/'DokiShelf.png').read_bytes()
+with zipfile.ZipFile(next(downloads.glob('*'+u.VERSION+'*Portable.zip'))) as package:
+ for binary in [next(downloads.glob('*'+u.VERSION+'*.exe')).read_bytes(),package.read('DokiShelf/DokiShelf.exe'),package.read('DokiShelf/desktop/DokiWindow.exe')]:
+    for index in range(7):
+        size,offset=struct.unpack_from('<II',icon,14+index*16)
+        assert size>0 and offset+size<=len(icon) and icon[offset:offset+size] in binary
+print('PASS round logo and all seven Windows icon sizes')

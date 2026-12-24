@@ -1,10 +1,10 @@
 param([Parameter(Mandatory)] [string] $PackageDir,[Parameter(Mandatory)] [string] $Bootstrap,[Parameter(Mandatory)] [string] $OutputDir)
 $ErrorActionPreference='Stop'
-$msi=(Resolve-Path (Join-Path $PackageDir 'DokiShelf-4.6.0-beta.14-x64.msi')).Path
+$msi=(Resolve-Path (Join-Path $PackageDir 'DokiShelf-4.6.0-beta.15-x64.msi')).Path
 $Bootstrap=(Resolve-Path $Bootstrap).Path
 $s=Get-AuthenticodeSignature $Bootstrap
 if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '^CN=Microsoft Corporation,'){throw 'WebView2 signature'}
-$exe=Join-Path (Resolve-Path $OutputDir) 'DokiShelf-Setup-4.6.0-beta.14-x64.exe'
+$exe=Join-Path (Resolve-Path $OutputDir) 'DokiShelf-Setup-4.6.0-beta.15-x64.exe'
 $icon=Join-Path $PackageDir 'DokiShelf.ico'
 if(!(Test-Path $icon)){
  Add-Type -AssemblyName System.IO.Compression.FileSystem
