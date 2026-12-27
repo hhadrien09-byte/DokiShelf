@@ -144,7 +144,7 @@
     <h3>${e(m.title)}</h3>
     <p>${e([m.author,...list(m.genres).map(genre)].filter(Boolean).join(' · '))}</p>
     <ul>${reasons.slice(0,3).map(r=>'<li>'+e(r)+'</li>').join('')}</ul></div>
-    <div class="actions41">${btn('open',t('Voir la fiche','View mod'),'primary')}${toggle3(m,'wish',true)}${toggle3(m,'fav')}${toggle3(m,'compare')}${btn('similar',t('Similaires','Similar'))}</div>
+    <div class="actions41">${btn('open',t('Voir la fiche','View mod'),'primary')}${toggle3(m,'wish',true)}${toggle3(m,'fav')}${btn('similar',t('Similaires','Similar'))}</div>
     </article>`;
   }
   function refresh(){

@@ -8,10 +8,10 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("DokiShelf Setup")]
 [assembly: AssemblyProduct("DokiShelf")]
-[assembly: AssemblyVersion("4.6.0.15")]
-[assembly: AssemblyInformationalVersion("4.6.0-beta.15")]
+[assembly: AssemblyVersion("4.6.0.16")]
+[assembly: AssemblyInformationalVersion("4.6.0-beta.16")]
 class Setup {
-    const string Title="DokiShelf 4.6 · Beta 15";
+    const string Title="DokiShelf 4.6 · Beta 16";
     static string T(string fr,string en){return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="fr"?fr:en;}
     static bool WebView(){
         foreach(string root in new[]{@"HKEY_CURRENT_USER\SOFTWARE\",@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\"}){

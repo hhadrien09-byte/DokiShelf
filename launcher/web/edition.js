@@ -96,10 +96,10 @@ function needsReview462(m){
 }
 function unavailable(m){return needsReview462(m)||m.pc_unavailable||m.status==="Unavailable"||!m.download&&!m.page||['missing','unavailable'].includes(mark(m).check)}
 function button3(k,label,id='',cls=''){return '<button class="btn '+cls+'" data-do="'+k+'" data-id="'+esc(id)+'">'+label+'</button>'}
-function toggle3(m,k,full=false){const label={fav:tr('Favori','Favorite'),wish:tr('Souhait','Wishlist'),compare:tr('Comparer','Compare')}[k];return '<button class="btn mark3" data-id="'+esc(m.id)+'" data-do="'+k+'" title="'+label+'" aria-label="'+label+' · '+esc(m.title)+'" aria-pressed="'+!!mark(m)[k]+'">'+(k==='compare'?ic('tier'):ic(k))+(full?label:'')+'</button>'}
+function toggle3(m,k,full=false){const label={fav:tr('Favori','Favorite'),wish:tr('Souhait','Wishlist')}[k];return '<button class="btn mark3" data-id="'+esc(m.id)+'" data-do="'+k+'" title="'+label+'" aria-label="'+label+' · '+esc(m.title)+'" aria-pressed="'+!!mark(m)[k]+'">'+ic(k)+(full?label:'')+'</button>'}
 function tile(m){
  const a=mark(m),u=unavailable(m);
- const label=quickSource353(m)?tr('Télécharger','Download'):tr('Voir les sources','View sources');
+ const label=m.manual_only?tr('Importer un ZIP','Import ZIP'):quickSource353(m)?tr('Télécharger','Download'):tr('Voir les sources','View sources');
  const quick='<div class="corner352"><button type="button" class="btn get352" data-action="catalog-download" data-id="'+esc(m.id)+'" title="'+label+'" aria-label="'+label+' · '+esc(m.title)+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button></div>';
  return '<article class="tile3" data-card31="'+esc(m.id)+'"><button class="open3" data-action="catalog-info" data-id="'+esc(m.id)+'" title="'+esc(m.title)+'">'+catalogArtwork(m,'paper3')+'<strong>'+esc(m.title)+'</strong>'+(view==='discover'||view==='downloads'?'<span class="facts31"><span>'+esc(releaseNames[m.status||'__unknown']||m.status)+'</span> · '+esc(m.sheet_info?.focus||m.characters?.join(' / ')||'—')+'</span>':'')+(view==='discover'&&catalogSort==='language'?languageBadge4513(m):'<small>'+esc(u?tr('Disponibilité à vérifier','Check availability'):m.genres.slice(0,2).join(' · ')||m.author||'—')+'</small>')+'</button>'+toggle3(m,'wish')+quick+'</article>'
 }
@@ -170,25 +170,24 @@ function matches3(m){
 }
 function details3(m){
  let a=mark(m),hist=journal3.history?.[m.id]||[];
- return '<section class="details3"><div class="row3">'+['fav','wish','compare'].map(k=>toggle3(m,k,true)).join('')+'</div><details><summary>'+tr('Mes tags et ma langue','My tags and language')+'</summary><div class="row3">'+select3('language',tr('Langue','Language'),{'':'?',...langs3()},lang3(m))+['tags','content'].map((k,i)=>'<label>'+['Tags',tr('Contenu','Content')][i]+'<input maxlength="300" id="'+k+'3" type="'+(i===2?'date':'text')+'" value="'+esc(a[k])+'"></label>').join('')+button3('annotate',tr('Enregistrer','Save'),m.id)+'</div></details><details><summary>'+tr('Historique observé','Observed history')+' ('+hist.length+')</summary>'+hist.slice().reverse().map(x=>'<p>'+new Date(x.at*1000).toLocaleDateString()+' · '+esc(x.value.filter(Boolean).join(' · ')||'—')+'</p>').join('')+'</details><div class="row3">'+button3('check',tr('Vérifier le lien','Check link'),m.id)+'<span id="check3">'+esc(status3(a.check))+(a.checked?' · '+new Date(a.checked*1000).toLocaleDateString():'')+'</span></div></section>'
+ return '<section class="details3"><div class="row3">'+['fav','wish'].map(k=>toggle3(m,k,true)).join('')+'</div><details><summary>'+tr('Mes tags et ma langue','My tags and language')+'</summary><div class="row3">'+select3('language',tr('Langue','Language'),{'':'?',...langs3()},lang3(m))+['tags','content'].map((k,i)=>'<label>'+['Tags',tr('Contenu','Content')][i]+'<input maxlength="300" id="'+k+'3" type="'+(i===2?'date':'text')+'" value="'+esc(a[k])+'"></label>').join('')+button3('annotate',tr('Enregistrer','Save'),m.id)+'</div></details><details><summary>'+tr('Historique observé','Observed history')+' ('+hist.length+')</summary>'+hist.slice().reverse().map(x=>'<p>'+new Date(x.at*1000).toLocaleDateString()+' · '+esc(x.value.filter(Boolean).join(' · ')||'—')+'</p>').join('')+'</details><div class="row3">'+button3('check',tr('Vérifier le lien','Check link'),m.id)+'<span id="check3">'+esc(status3(a.check))+(a.checked?' · '+new Date(a.checked*1000).toLocaleDateString():'')+'</span></div></section>'
 }
 function status3(k){return ({reachable:tr('Réponse reçue','Responded'),unavailable:tr('Indisponible','Unavailable'),missing:tr('Lien absent','Missing link'),unknown:tr('Indéterminé','Unknown'),busy:tr('Occupé','Busy')})[k]||''}
 
 function libraryTabs452(current){
- const groups={library:tr('Mes mods','My mods'),fav:tr('Favoris','Favorites'),wish:tr('Souhaits','Wishlist'),compare:tr('Comparer','Compare'),tags:'Tags',missing:tr('À vérifier','Check availability')};
+ const groups={library:tr('Mes mods','My mods'),fav:tr('Favoris','Favorites'),wish:tr('Souhaits','Wishlist'),tags:'Tags',missing:tr('À vérifier','Check availability')};
  return '<div class="page-tabs tabs452">'+Object.entries(groups).map(([k,label])=>`<button type="button" class="page-tab ${k===current?'active':''}" aria-pressed="${k===current}" ${k==='library'?'data-view="library"':'data-do="tab3" data-id="'+k+'"'}>${k==='fav'?ic('fav'):''}${label}</button>`).join('')+'</div>'
 }
 function saved3(){
  const rows=[...state.catalog,...state.mods.filter(m=>!m.linked_id)].filter(m=>tab3==='missing'?state.catalog.includes(m)&&unavailable(m):mark(m)[tab3]);
  let result=rows.map(m=>state.mods.includes(m)?'<button class="btn" data-do="edit3" data-id="'+esc(m.id)+'">'+esc(m.title)+'</button>':tile(m)).join('');
- if(tab3==='compare')result=window.compare318(rows);
  if(tab3==='fav'){
    const installed=state.mods.filter(m=>mark(m).fav&&!window.reading43?.hidden(m));
    const other=state.catalog.filter(m=>mark(m).fav&&!mods31(m.id).length);
    result=(installed.length?'<div id="mod-results"><div class="mod-grid">'+installed.map(card).join('')+'</div></div>':'')+(other.length?heading3(tr('Du catalogue','From the catalog'))+'<div class="shelf3 all3">'+other.map(m=>tile(m).replace(toggle3(m,'wish'),toggle3(m,'fav'))).join('')+'</div>':'');
    content.innerHTML=libraryTabs452(tab3)+(result||'<div class="empty452">'+ic('fav')+'<h2>'+tr('Aucun favori','No favorites')+'</h2><p>'+tr('Clique sur le cœur d’un mod pour le retrouver ici.','Click the heart on a mod to see it here.')+'</p></div>');return
  }
- content.innerHTML=libraryTabs452(tab3)+(result?(tab3==='compare'?result:'<div class="shelf3 all3">'+result+'</div>'):'<p>'+tr('Ouvre une fiche pour ajouter des mods à cette liste.','Open a mod to add it to this list.')+'</p><button class="btn" data-view="discover">'+tr('Découvrir','Discover')+'</button>')
+ content.innerHTML=libraryTabs452(tab3)+(result?('<div class="shelf3 all3">'+result+'</div>'):'<p>'+tr('Ouvre une fiche pour ajouter des mods à cette liste.','Open a mod to add it to this list.')+'</p><button class="btn" data-view="discover">'+tr('Découvrir','Discover')+'</button>')
 }
 
 function preferences3(){
@@ -208,7 +207,7 @@ async function handle3(b){
  if(k==='reset'){reset31();discover();window.shelf40?.persist(true)}
  if(k==='check'){$('#check3').textContent='…';let r=await check3(m);if($('#check3'))$('#check3').textContent=status3(r)}
  if(k==='annotate'){let values=Object.fromEntries(['tags','content','language'].map(x=>[x,$('#'+x+(x==='language'?'':'3')).value]));for(let [x,v] of Object.entries(values))await patch3(x,v,id);b.textContent=tr('Enregistré ✓','Saved ✓');render()}
- if(['fav','wish','compare'].includes(k)){
+ if(['fav','wish'].includes(k)){
  const next=b.getAttribute('aria-pressed')!=='true';
  const group=m.linked_id||m.id,slot=group+':'+k;
  const change={group,key:k,value:next};
@@ -219,10 +218,10 @@ async function handle3(b){
    if(pendingMarks464.get(slot)===change){
      pendingMarks464.delete(slot);syncMarks464();
      showMark464(m,k,!!mark(m)[k]);
-     if(view==='saved'&&(tab3===k||tab3==='compare'))saved3();
+     if(view==='saved'&&tab3===k)saved3();
      else if(view==='library'&&(libraryGroup31==='fav'||libraryGroup31.startsWith('smart:')))paintLibrary();
      else if(view==='home'&&k==='wish')home31();
-     if(k!=='compare'&&!scoresTimer464)scoresTimer464=setTimeout(scorePass464,160);
+     if(!scoresTimer464)scoresTimer464=setTimeout(scorePass464,160);
    }
  }
  }
@@ -258,7 +257,7 @@ async function handle3(b){
  if(dialog.open)closeDlg();let i=Number(id||0);
  if(i===3){await patch3('tour',true);navigate('home');return}
  let dest=['discover','library','vault'][i];navigate(dest);
- pop3((i+1)+'/3 · '+tr(names[dest],['Discover','Library','Vault'][i]),'<p>'+[tr('Ouvre une fiche pour comparer des mods ou marquer un souhait. Ctrl K lance la recherche.','Open a listing to compare or bookmark. Ctrl K opens search.'),tr('Dépose un ZIP ou RAR de confiance. Pour les mods incomplets, importe DDLC dans Paramètres.','Drop a trusted ZIP or RAR. For incomplete mods, add DDLC in Settings.'),tr('Crée un profil et copie tes sauvegardes avant de changer de version.','Create a profile and back up your saves before upgrading.')][i]+'</p>'+button3('step',i===2?tr('Terminer','Finish'):tr('Suivant','Next'),i+1,'primary'))
+ pop3((i+1)+'/3 · '+tr(names[dest],['Discover','Library','Vault'][i]),'<p>'+[tr('Ouvre une fiche pour ajouter un mod à tes souhaits. Ctrl K lance la recherche.','Open a listing to add a mod to your wishlist. Ctrl K opens search.'),tr('Dépose un ZIP ou RAR de confiance. Pour les mods incomplets, importe DDLC dans Paramètres.','Drop a trusted ZIP or RAR. For incomplete mods, add DDLC in Settings.'),tr('Crée un profil et copie tes sauvegardes avant de changer de version.','Create a profile and back up your saves before upgrading.')][i]+'</p>'+button3('step',i===2?tr('Terminer','Finish'):tr('Suivant','Next'),i+1,'primary'))
  }
 }
 function recap3(){

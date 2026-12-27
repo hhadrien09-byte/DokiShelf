@@ -734,6 +734,7 @@ class Shelf:
             if changed:self.save()
             return changed
     def store_catalog(self,row):
+        row=discovery.filter_catalog_links(row)
         with self.lock:
             prev=next((x for x in discovery.catalog(self.state) if (x.get("page") and row.get("page") and x["page"].rstrip("/")==row["page"].rstrip("/")) or discovery.norm(x["title"])==discovery.norm(row["title"])),None)
             if prev:
@@ -748,6 +749,7 @@ class Shelf:
     def add_catalog(self,url):
         return self.store_catalog(discovery.lookup_page(url))
     def search_catalog_online(self,title):
+        if discovery.manual_only({"title":title}):raise AppError("Manual ZIP import only.")
         title=str(title).strip()[:150]
         if len(title)<2:raise AppError("Indique le titre du mod.")
         key=discovery.norm(title)
@@ -1746,7 +1748,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 with self.shelf.lock:
                     m=copy.deepcopy(self.shelf.record(d.get("id")))
                     row=discovery.match_mod(m,discovery.catalog(self.shelf.state))
-                    page=(row or {}).get("page") or m.get("metadata",{}).get("page")
+                    page="" if (row or {}).get("manual_only") else (row or {}).get("page") or m.get("metadata",{}).get("page")
                 if not page:raise AppError("Aucune page de catalogue associée.")
                 updated=discovery.lookup_page(page)
                 if not discovery.title_variants(updated["title"]) & discovery.title_variants(m["title"]) and not row:raise AppError("Le titre de la page ne correspond pas au mod.")

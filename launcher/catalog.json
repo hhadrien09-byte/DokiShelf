@@ -3424,15 +3424,14 @@
     ],
     "length": "Very Short",
     "status": "Full Release",
-    "download": "https://www.mediafire.com/file/bhe06qr41g5m9o6/DonkeyKongDeluxe-1.0-Mod.zip/file",
     "catalog_source": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit",
     "source_row": 148,
     "sheet_info": {
       "focus": "Donkey Kong",
-      "release_date": "2020-12-20",
-      "android": true,
-      "source_url": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit#gid=0&range=A148:L148"
-    }
+      "release_date": "2020-12-20"
+    },
+    "manual_only": true,
+    "pc_unavailable": true
   },
   {
     "id": "sheet-don-t",
@@ -6612,10 +6611,9 @@
     "source_row": 286,
     "sheet_info": {
       "focus": "Yuri",
-      "release_date": "2018-03-24",
-      "android": false,
-      "source_url": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit#gid=0&range=A286:L286"
-    }
+      "release_date": "2018-03-24"
+    },
+    "manual_only": true
   },
   {
     "id": "sheet-justin-trudeau",
@@ -8878,7 +8876,7 @@
   {
     "id": "sheet-one-last-memory",
     "title": "One Last Memory",
-    "page": "https://ddmc.site/pages/mods/standard/onelastmemory",
+    "page": "",
     "author": "12gizguy6",
     "characters": [
       "Sayori"
@@ -8893,12 +8891,10 @@
     "source_row": 384,
     "sheet_info": {
       "focus": "Sayori",
-      "release_date": "2019-11-18",
-      "android": false,
-      "source_url": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit#gid=0&range=A384:L384"
+      "release_date": "2019-11-18"
     },
-    "download": "https://www.mediafire.com/file_premium/v0a4j1pv0rheu5r/One_Last_Memory.zip/file",
-    "link_updated_at": 1798100820
+    "manual_only": true,
+    "pc_unavailable": true
   },
   {
     "id": "sheet-one-night-out",
@@ -11759,10 +11755,9 @@
     "source_row": 506,
     "sheet_info": {
       "focus": "All",
-      "release_date": "2019-09-29",
-      "android": false,
-      "source_url": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit#gid=0&range=A506:L506"
-    }
+      "release_date": "2019-09-29"
+    },
+    "manual_only": true
   },
   {
     "id": "sheet-sunny-clouds",
@@ -12578,7 +12573,7 @@
   {
     "id": "sheet-triple-trouble",
     "title": "Triple Trouble",
-    "page": "https://ddmc.site/pages/mods/standard/dokidokitripletroublever11",
+    "page": "",
     "author": "JQilin-Gaming",
     "characters": [
       "Natsuki"
@@ -12592,13 +12587,11 @@
     "catalog_source": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit",
     "source_row": 543,
     "sheet_info": {
-      "focus": "Natsuki",
-      "android": false,
-      "source_url": "https://docs.google.com/spreadsheets/d/1lgQD8o7qhdWmrwdJjbRv3u_bwdrXmpOzaixWFzLR8r4/edit#gid=0&range=A543:L543"
+      "focus": "Natsuki"
     },
-    "download": "https://www.mediafire.com/file_premium/uzvryadkuakof41/DDTT-4.2.0-Renpy7Mod.zip/file",
-    "link_updated_at": 1798100820,
-    "warning18": "adult"
+    "warning18": "adult",
+    "manual_only": true,
+    "pc_unavailable": true
   },
   {
     "id": "sheet-tripping-backwards",
@@ -14363,15 +14356,14 @@
   {
     "id": "ddmc-ourcastlewallsver117",
     "title": "Our Castle Walls",
-    "page": "https://ddmc.site/pages/mods/standard/ourcastlewallsver117",
+    "page": "",
     "author": "Mr. ZeraTheMant",
     "status": "",
     "length": "",
     "characters": [],
     "genres": [],
-    "listing": "DDMC",
-    "download": "https://drive.google.com/file/d/1vUeu4xJLR_RoHMhHvRZG1W4k79JBcbXa/view?usp=sharing",
-    "download_alternatives": []
+    "manual_only": true,
+    "pc_unavailable": true
   },
   {
     "id": "ddmc-ineedthismodlikeaholeinthehead",
@@ -15074,17 +15066,14 @@
   {
     "id": "ddmc-tenshi",
     "title": "Tenshi",
-    "page": "https://ddmc.site/pages/mods/standard/tenshi",
+    "page": "",
     "author": "u/TheOurVoid",
     "status": "",
     "length": "",
     "characters": [],
     "genres": [],
-    "listing": "DDMC",
-    "download": "https://www.mediafire.com/file/4b3waigk4vd3ybt/Tenshimod%2528v0.1.1%2529.rar/file",
-    "download_alternatives": [
-      "https://www.mediafire.com/file/djn4s2q8ryqewih/Tenshimod.rar/file"
-    ]
+    "manual_only": true,
+    "pc_unavailable": true
   },
   {
     "id": "ddmc-mujina",

@@ -17,7 +17,7 @@ function toast(message,error=false){
 // Read the same no-store bootstrap as a new window, without evaluating it.
 let sessionToken=TOKEN,renewal=null;
 // A second window can still be connected to the previous front-end.
-const interfaceVersion468='4.6.0-beta.15';
+const interfaceVersion468='4.6.0-beta.16';
 let reloadScheduled468=false;
 function reloadWhenIdle468(){
  if(reloadScheduled468)return;
@@ -270,7 +270,7 @@ function catalogSourceDetails(data={},includeFacts=true){
 function legacyCatalogInfo(m){
  if(!m)return;
  const d=m.sheet_info||{},facts=[['Auteur',m.author],['Date de sortie',sheetDate(d)],['Statut',releaseNames[m.status]||m.status],['Durée',estimateLabel(m.estimate)],['Personnages / focus',d.focus||(m.characters||[]).join(', ')],['Genres',(m.genres||[]).join(', ')],['Téléchargement PC',m.download?'Référencé':'Non renseigné'],['Port Android',d.android?'Référencé':'Non renseigné']];
- showDlg('<div class="dialog-inner"><div class="dialog-header"><div class="catalog-detail-hero">'+catalogArtwork(m,'catalog-detail-art')+'<div><h2>'+esc(m.title)+'</h2><p>'+esc(m.author||'Auteur inconnu')+'</p>'+predictionBadge(m.prediction)+communityBadge(m.community)+'</div></div><button class="dialog-x" data-action="close-dialog" aria-label="Fermer">×</button></div><div class="catalog-facts">'+facts.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v||'Non renseigné')+'</strong></div>').join('')+'</div>'+details3(m)+catalogSourceDetails(d,false)+'<div class="dialog-actions">'+(safeLink(m.page)?'<a class="btn" href="'+safeLink(m.page)+'" target="_blank" rel="noopener noreferrer">Page du mod ↗</a>':'')+'<button class="btn primary" data-action="catalog-download" data-id="'+esc(m.id)+'">'+(m.pc_unavailable&&!m.page?'Sources':'Télécharger et importer')+'</button></div></div>');
+ showDlg('<div class="dialog-inner"><div class="dialog-header"><div class="catalog-detail-hero">'+catalogArtwork(m,'catalog-detail-art')+'<div><h2>'+esc(m.title)+'</h2><p>'+esc(m.author||'Auteur inconnu')+'</p>'+predictionBadge(m.prediction)+communityBadge(m.community)+'</div></div><button class="dialog-x" data-action="close-dialog" aria-label="Fermer">×</button></div><div class="catalog-facts">'+facts.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v||'Non renseigné')+'</strong></div>').join('')+'</div>'+details3(m)+catalogSourceDetails(d,false)+'<div class="dialog-actions">'+(safeLink(m.page)?'<a class="btn" href="'+safeLink(m.page)+'" target="_blank" rel="noopener noreferrer">Page du mod ↗</a>':'')+'<button class="btn primary" data-action="catalog-download" data-id="'+esc(m.id)+'">'+(m.manual_only?tr('Importer un ZIP','Import ZIP'):m.pc_unavailable&&!m.page?'Sources':'Télécharger et importer')+'</button></div></div>');
 }
 function catalogResults(){
  const all=catalogItems(),pages=Math.max(1,Math.ceil(all.length/36));catalogPage=Math.min(Math.max(0,catalogPage),pages-1);const rows=all.slice(catalogPage*36,catalogPage*36+36);
@@ -1032,6 +1032,7 @@ async function action(button){
  else if(a==='catalog-info'){showCatalogInfo((state.catalog||[]).find(m=>m.id===id));}
  else if(a==='catalog-download'||a==='sources453'){
    const mod=state.catalog.find(m=>m.id===id);if(!mod||submitting453.has(id))return;
+   if(mod.manual_only){pendingDownloadImport=id;$('#download-zip-input').click();return}
    const job=transfer453(id);
    if(a==='catalog-download'&&job){if(dialog.open)closeDlg();window.queue35.openQueue(job.id);return}
    if(a==='catalog-download'&&quickSource353(mod)){
@@ -1202,7 +1203,7 @@ document.addEventListener('drop',e=>{
  const drop=e.target.closest('[data-drop-tier]');if(!drop||!dragging){clearDrag();return;}
  e.preventDefault();const id=dragging,card=e.target.closest('[data-tier-card]'),before=card&&card.dataset.tierCard!==id?card.dataset.tierCard:null,tier=drop.dataset.dropTier;clearDrag();if(card?.dataset.tierCard===id)return;move(id,tier,before).catch(er=>toast(er.message,true));
 });
-let studioTab='organize',studioCollection='',studioCompare=['',''],studioChar='Natsuki',studioYear='',studioMod='',studioRoll='';
+let studioTab='organize',studioCollection='',studioChar='Natsuki',studioYear='',studioMod='',studioRoll='';
 const CHAR26=['Natsuki','Sayori','Yuri','Monika','Autres'];
 const studioData=()=>state.studio||{};
 function s26btn(action,label,id='',attrs='',cls=''){return '<button type="button" class="btn small '+cls+'" data-action="v26-'+action+'" data-id="'+esc(id)+'" '+attrs+'>'+esc(label)+'</button>';}
@@ -1224,13 +1225,8 @@ function studioOrganization(){
  s26section('À jouer ensuite','<div class="studio-line">'+s26mods('studio-queue-mod','',state.mods.filter(m=>!q.includes(m.id)))+s26btn('queue-add','Ajouter','','','primary')+'</div><div class="studio-rows">'+(q.map((id,i)=>s26row(getMod(id),s26btn('queue-move','↑',id,'data-dir="up" aria-label="Monter"'+(i===0?' disabled':''))+s26btn('queue-move','↓',id,'data-dir="down" aria-label="Descendre"'+(i===q.length-1?' disabled':''))+s26btn('queue-toggle','Retirer',id))).join('')||s26empty('Ta liste d’attente est vide.'))+'</div>')+'</div>'+
  s26section('Roulette des mods','<div class="studio-line">'+s26btn('roll','Tirer un mod au hasard','','','primary')+'<span class="helper-text">'+remaining.length+' mod(s) non terminés</span></div>'+(studioRoll&&getMod(studioRoll)?s26row(getMod(studioRoll),s26btn('queue-toggle',q.includes(studioRoll)?'Retirer de la file':'Ajouter à la file',studioRoll)+s26btn('play','Jouer',studioRoll)):''));
 }
-function studioComparePanel(){
- const a=getMod(studioCompare[0]),b=getMod(studioCompare[1]);
- const fields=[['Statut',m=>m.status],['Note globale',m=>m.rating==null?'—':m.rating+'/10'],['Tier',m=>s26tier(m.tier)],['Temps joué',m=>formatTime(m.play_seconds||0)],['Fins obtenues',m=>(m.personal?.endings_seen?.length||0)+' / '+(m.metadata?.endings_total||'?')],...Object.entries(detailLabels).map(([k,l])=>[l,m=>m.detail_scores?.[k]==null?'—':m.detail_scores[k]+'/10'])];
- let body='<div class="studio-compare-choices">'+s26mods('studio-compare-a',studioCompare[0])+s26mods('studio-compare-b',studioCompare[1])+'</div>';
- if(a&&b&&a!==b)body+='<div class="studio-comparison"><div class="studio-comparison-head"><span></span><div>'+art(a,'studio-compare-art')+'<strong>'+esc(a.title)+'</strong></div><div>'+art(b,'studio-compare-art')+'<strong>'+esc(b.title)+'</strong></div></div>'+fields.map(([l,f])=>'<div class="studio-comparison-row"><span>'+esc(l)+'</span><strong>'+esc(f(a))+'</strong><strong>'+esc(f(b))+'</strong></div>').join('')+'</div>';
- else body+=s26empty('Sélectionne deux mods différents.');
- return s26section('Comparer deux mods',body)+s26section('Tournoi de tes favoris',studioTournamentPanel(),'Choisis un vainqueur à chaque duel. Le résultat ne modifie pas ta tier list.');
+function studioDuelPanel(){
+ return s26section('Tournoi de tes favoris',studioTournamentPanel(),'Choisis un vainqueur à chaque duel. Le résultat ne modifie pas ta tier list.');
 }
 function studioTournamentPanel(){
  const t=studioData().tournament||{},remaining=(t.remaining||[]).filter(getMod),winners=(t.winners||[]).filter(getMod),total=remaining.length+winners.length;
@@ -1274,8 +1270,8 @@ function studioTools(){
  s26section('Cache des téléchargements','<p>'+Number(cache.files||0)+' archive(s) · '+s26bytes(cache.bytes||0)+'</p>'+s26btn('cache-clear','Vider le cache','','','danger')+(cache.entries||[]).map((e,i)=>'<div class="studio-row"><div><strong>'+esc(e.title||e.filename||'Archive')+'</strong><small>'+s26bytes(e.bytes)+' · '+(e.complete?'Prête à réimporter':'Reprise possible')+'</small></div>'+s26btn('cache-retry',e.complete?'Réimporter':'Reprendre',String(i))+'</div>').join(''),'Les archives complètes dont l’import échoue restent disponibles pour réessayer. Les téléchargements interrompus reprennent si le serveur le permet.');
 }
 function studioScreen(){
- const sections=[['organize','Organisation'],['compare','Comparaisons'],['rankings','Classements'],['stats','Statistiques'],['tools','Outils']];
- content.innerHTML='<div class="studio-intro"><div><h2>Mon espace</h2><p>Organise, compare et retrouve tes lectures.</p></div></div>'+tabs('studio',studioTab,sections)+({organize:studioOrganization,compare:studioComparePanel,rankings:studioRankings,stats:studioStats,tools:studioTools}[studioTab]||studioOrganization)();
+ const sections=[['organize','Organisation'],['duel','Tournoi'],['rankings','Classements'],['stats','Statistiques'],['tools','Outils']];
+ content.innerHTML='<div class="studio-intro"><div><h2>Mon espace</h2><p>Organise et retrouve tes lectures.</p></div></div>'+tabs('studio',studioTab,sections)+({organize:studioOrganization,duel:studioDuelPanel,rankings:studioRankings,stats:studioStats,tools:studioTools}[studioTab]||studioOrganization)();
 }
 let studioWrites464=Promise.resolve();
 function studioRequest(action,id='',extra={}){
@@ -1341,8 +1337,6 @@ async function action26(button){
 document.addEventListener('change',e=>{
  const id=e.target.id,v=e.target.value;
  if(id==='studio-collection'){studioCollection=v;studioScreen();}
- else if(id==='studio-compare-a'){studioCompare[0]=v;studioScreen();}
- else if(id==='studio-compare-b'){studioCompare[1]=v;studioScreen();}
  else if(id==='studio-character'){studioChar=v;studioScreen();}
  else if(id==='studio-year'){studioYear=v;studioScreen();}
  else if(id==='studio-mod'){studioMod=v;studioScreen();}

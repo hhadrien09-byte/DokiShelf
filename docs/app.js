@@ -51,6 +51,7 @@ const modal=$('#detail'),body=$('#body');
 $('#close').onclick=leave;
 modal.onclick=e=>{if(e.target===modal&&e.clientX>=0){let a=modal.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)leave()}};
 function installLink(m,compact=false){
+ if(m.manual_only)return compact?document.createDocumentFragment():node('span','Manual import only');
  const a=node('a',compact?'':'Install in DokiShelf',compact?'install-icon':'primary');
  a.setAttribute('aria-label','Install '+m.title+' in DokiShelf');
  a.title='Install in DokiShelf';
@@ -78,7 +79,7 @@ function similar(m){
  const score=x=> {
    const shared=(k)=>x[k].filter(v=>m[k].includes(v)).length;
    const cast=shared('characters'),genre=shared('genres');
-   if(x.id===m.id||x.warning18||x.title.includes('18+')||/\bnsfw\b/i.test(x.notes||'')||x.link==='Check needed'||(!cast&&!genre))return 0;
+   if(x.manual_only||x.id===m.id||x.warning18||x.title.includes('18+')||/\bnsfw\b/i.test(x.notes||'')||x.link==='Check needed'||(!cast&&!genre))return 0;
    return 9*cast/Math.max(1,m.characters.length,x.characters.length)+6*genre/Math.max(1,m.genres.length,x.genres.length)
     +Number(x.length===m.length)+Number(x.status==='Full Release')+Number(!!ICONS[x.id])+Number(x.author&&x.author===m.author)*2
  };
@@ -125,6 +126,7 @@ function details(m,record=true){
  side.append(node('h3','Mod details'),facts);
  if(m.page)side.append(external(m.page.includes('archive.org/')?'Archive listing':'Project page',m.page));
  if(m.source_url)side.append(external('Catalog entry',m.source_url));
+ if(m.manual_only)story.append(node('p','Use Import in your DokiShelf library to select a local ZIP.','notice'));
  if(m.link==='Check needed')story.append(node('p','The PC link needs verification. DokiShelf will show available sources.','notice'));
  if(m.warning18||m.title.includes('18+')||(/\bNSFW\b/i.test(m.notes||'')&&!/not a NSFW/i.test(m.notes)))story.append(node('p','Mature content. Check the creator’s warnings before playing.','notice'));
  const tags=node('div',null,'reader-tags');
@@ -151,7 +153,7 @@ function details(m,record=true){
   a.append(icon(x.id),caption);a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();details(x)}};items.append(a)
  }
  if(items.childElementCount)rec.append(node('h3','Similar mods'),items);
- body.append(strip,top,help,grid,rec);
+ if(m.manual_only)body.append(strip,top,grid);else body.append(strip,top,help,grid,rec);
  if(!modal.open)modal.showModal();back.focus({preventScroll:true});modal.scrollTop=0
 }
 function dismiss(){

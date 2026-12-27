@@ -15,7 +15,7 @@
    const page=tr('Page','Page'),local=tr('Bibliothèque','Library'),catalog=tr('Catalogue','Catalog');
    pop3(tr('Accès rapide','Quick access'),`<div class="q319"><label>${ic('search')}<input type="search" autocomplete="off" aria-label="${tr('Rechercher','Search')}" placeholder="${tr('Mod, collection ou page…','Mod, collection or page…')}" aria-controls="qrows319"></label><div id="qrows319"></div><footer><span>↑ ↓ &nbsp; ${tr('Parcourir','Browse')} &nbsp; · &nbsp; ↵ &nbsp; ${tr('Ouvrir','Open')}</span><button class="btn" id="qall319">${tr('Tout le catalogue','Full catalog')} →</button></footer></div>`);
    const input=$('.q319 input'),list=$('#qrows319'),groups={...window.groups319(),...window.shelf40?.folders()},linked=new Set(state.mods.map(m=>m.linked_id).filter(Boolean));
-   const pages={photos:'Screenshots',timeline:'Session journal',compare:'Compare',library:'Library',saved:'My lists',activity:'Activity',home:'Home',profile:'My profile',vault:'Vault',settings:'Settings',discover:'Discover',care:'Maintenance',tier:'Rankings',studio:'My space',circle:'Circle',cinema:'Cinema',tonight:'Tonight',downloads:'Downloads'};
+   const pages={photos:'Screenshots',timeline:'Session journal',library:'Library',saved:'My lists',activity:'Activity',home:'Home',profile:'My profile',vault:'Vault',settings:'Settings',discover:'Discover',care:'Maintenance',tier:'Rankings',studio:'My space',circle:'Circle',cinema:'Cinema',tonight:'Tonight',downloads:'Downloads'};
    let rows=[],index=0;
    function select(i){
      if(!rows.length)return;
@@ -34,8 +34,8 @@
      for(const [k,name] of Object.entries(groups))push(name,tr('Collection','Collection'),q?rank(name):4,()=>{libraryGroup31=k;filter='Tous';search='';navigate('library')});
      if(!q)for(const m of window.shelf40?.history().slice(0,3)||[])push(m.title,tr('Récent','Recent'),3,()=>getMod(m.id)?editMod(m.id):showCatalogInfo(m),m);
      for(const [k,en] of Object.entries(pages)){
-       const fr=k==='compare'?'Comparer':names[k];if(!fr)continue;
-       push(tr(fr,en),page,q?rank(fr+' '+en):['timeline','compare'].includes(k)?5:0,()=>{if(k==='compare'){tab3='compare';navigate('saved')}else navigate(k)});
+       const fr=names[k];if(!fr)continue;
+       push(tr(fr,en),page,q?rank(fr+' '+en):k==='timeline'?5:0,()=>navigate(k));
      }
      if(q)for(const m of state.catalog)if(!linked.has(m.id))push(m.title,catalog,scoreSearch31(m,q),()=>showCatalogInfo(m),m);
      if(q)rows.sort((a,b)=>b.score-a.score);

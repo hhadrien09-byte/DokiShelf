@@ -1,8 +1,8 @@
 # Only used on GitHub-hosted ephemeral Windows runners.
 $ErrorActionPreference='Stop'
 if($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_REF -ne 'refs/heads/main' -or $env:GITHUB_REPOSITORY -ne 'hhadrien09-byte/DokiShelf'){throw 'Not a hosted DokiShelf main branch runner'}
-$setup=Join-Path $PSScriptRoot '../docs/downloads/DokiShelf-Setup-4.6.0-beta.15-x64.exe'
-if((Get-FileHash $setup).Hash -ne 'a46962fb3b0bb0a6d89931a746661b5ade63cdaba77d32b692331885fbb7398b'){throw 'Setup hash mismatch'}
+$setup=Join-Path $PSScriptRoot '../docs/downloads/DokiShelf-Setup-4.6.0-beta.16-x64.exe'
+if((Get-FileHash $setup).Hash -ne 'c3ea35d2a148bb9f14434d76e67244e6dc86961d7bd0961fbf740347a5ac5d85'){throw 'Setup hash mismatch'}
 $testFolder=Join-Path $env:RUNNER_TEMP 'DokiShelfQa'
 New-Item $testFolder -ItemType Directory |Out-Null
 $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($setup))
@@ -10,7 +10,7 @@ $msiStream=$assembly.GetManifestResourceStream('DokiShelf.msi')
 $msiPath=Join-Path $testFolder 'candidate.msi'
 $file=[IO.File]::Create($msiPath)
 try{$msiStream.CopyTo($file)}finally{$file.Dispose();$msiStream.Dispose()}
-Set-Content "$msiPath.sha256" 'd612464ff29aec3fe94129b2d232d867b34b13bea13fcba717f3019ade7985f4' -Encoding ascii
+Set-Content "$msiPath.sha256" '03d1d0ff4fec5d4b8db1c9b7d12842d250359e313bbf5808b52864b81c406391' -Encoding ascii
 $folder = Join-Path $env:LOCALAPPDATA 'Programs\DokiShelf'
 $desk = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'DokiShelf.lnk'
 $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'DokiShelf.lnk'
@@ -50,10 +50,10 @@ Set-Content -LiteralPath $save -Value $marker
 $check=$assembly.GetType("Setup").GetMethod("CheckExisting",[Reflection.BindingFlags]'Static,NonPublic')
 $check.Invoke($null,[string[]]@($folder))
 Invoke-DokiMsi '/i' 'candidate.msi' 'upgrade'
-Assert-DokiInstalled '4.6.0-beta.15'
+Assert-DokiInstalled '4.6.0-beta.16'
 if((Get-Content -LiteralPath $save) -ne $marker){throw 'Upgrade modified save data'}
 Invoke-DokiMsi '/fa' 'candidate.msi' 'repair'
-Assert-DokiInstalled '4.6.0-beta.15'
+Assert-DokiInstalled '4.6.0-beta.16'
 if((Get-Content -LiteralPath $save) -ne $marker){throw 'Repair modified save data'}
 Invoke-DokiMsi '/x' 'candidate.msi' 'uninstall'
 foreach($p in @($desk,$menu,(Join-Path $folder 'DokiShelf.exe'),$protocol)){

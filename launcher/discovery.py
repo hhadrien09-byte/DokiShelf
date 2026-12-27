@@ -39,6 +39,38 @@ def load_json(path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError,ValueError):return default
 
+# Catalog listings remain searchable and usable for local imports.
+_MANUAL_TITLES = {
+    "infinity pens demo", "tenshi", "natsukis expanded story", "natsuki s expanded story",
+    "summertime", "not oki doki a lost chapter", "true world", "coldest summer",
+    "the perfect story", "poems and promises", "one last memory", "anomaly",
+    "mc before rewind", "donkey kong deluxe", "emerald heart", "koi ga kirei",
+    "sweet dreams", "nightmare", "president natsuki", "monika before story",
+    "fantasia", "just yuri", "our castle walls", "triple trouble",
+}
+_MANUAL_IDS = {
+    "sheet-donkey-kong-deluxe", "sheet-just-yuri", "sheet-one-last-memory",
+    "sheet-summertime", "sheet-triple-trouble", "ddmc-ourcastlewallsver117", "ddmc-tenshi",
+}
+
+def manual_only(row):
+    title = re.sub(r"[^a-z0-9]+", " ", str(row.get("title") or "").lower()).strip()
+    title = re.sub(r"^(?:doki doki literature club|doki doki|ddlc) ", "", title)
+    title = re.sub(r" (?:ver |version |v ?)?[0-9]+(?: [0-9]+)*$", "", title)
+    return row.get("id") in _MANUAL_IDS or title in _MANUAL_TITLES
+
+def filter_catalog_links(row):
+    if not manual_only(row):
+        return row
+    clean = dict(row, manual_only=True, pc_unavailable=True, page="")
+    for key in ("download", "download_alternatives", "download_note", "listing", "source_url",
+                "link_updated_at", "endings_source", "android", "url"):
+        clean.pop(key, None)
+    if "sheet_info" in clean:
+        clean["sheet_info"] = {k:v for k,v in (clean["sheet_info"] or {}).items()
+                               if k not in ("android", "source_url", "download", "page") and "http" not in str(v)}
+    return clean
+
 def catalog(state=None):
     rows=load_json(HERE/"catalog.json",[])
     rows={r["id"]:r for r in rows if isinstance(r,dict) and r.get("id")}
@@ -56,7 +88,7 @@ def catalog(state=None):
                 for key in ("download","download_alternatives","download_note","catalog_source","source_row","pc_unavailable","sheet_info","sheet_image"):
                     if key in previous:combined[key]=previous[key]
             rows[row["id"]]=combined
-    return list(rows.values())
+    return [filter_catalog_links(row) for row in rows.values()]
 
 @lru_cache(maxsize=1)
 def sheet_art_pack():
@@ -525,6 +557,7 @@ def public_page_links(url):
     return result[:12]
 
 def catalog_download_options(row):
+    if manual_only(row):return {"links":[],"warning":"Manual ZIP import only."}
     # Keep known working public landing links even when the catalog page is temporarily unavailable.
     links=[];warning=""
     if row.get("download"):links.append(row["download"])
@@ -1004,6 +1037,7 @@ class Downloads:
             try:url=self._url(item.get("url"))
             except ValueError:continue
             if url in urls:continue
+            if manual_only({"title":item.get("title"),"id":item.get("catalog_id")}):continue
             row=self._row(key,url,item.get("title"),item.get("catalog_id"),item.get("source_name"))
             row.update(status="paused",phase="En pause",restored=True)
             try:
@@ -1111,6 +1145,7 @@ class Downloads:
         if len(live)>=20:raise ValueError("File pleine / Queue full")
 
     def start(self,url,title="",catalog_id="",allow_drive_size=False,source_name=""):
+        if manual_only({"id":catalog_id,"title":title}):raise ValueError("Manual ZIP import only.")
         url=self._url(url)
         with self.lock:
             self._capacity(url)

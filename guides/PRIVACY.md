@@ -1,4 +1,4 @@
-# Privacy in DokiShelf 4.6.0-beta.15
+# Privacy in DokiShelf 4.6.0-beta.16
 
 ## Your library
 

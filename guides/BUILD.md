@@ -38,7 +38,7 @@ la relance native et le démarrage explicite avec --browser, les restrictions de
 la réparation et la désinstallation avec bibliothèque réelle sauvegardée.
 Vérifier le maintien de cette bibliothèque et des sauvegardes Ren'Py.
 La comparaison du MSI décompressé ne couvre pas ces scénarios.
-Le MSI emploie la version numérique 4.6.0.15 et autorise la réinstallation
+Le MSI emploie la version numérique 4.6.0.16 et autorise la réinstallation
 pour cette même version. Conserver UpgradeCode et augmenter la version MSI
 pour les futures livraisons. Mettre à jour aussi Launcher.cs, build.py,
 WINDOWS.txt et updater.VERSION. Auditer les droits de redistribution,

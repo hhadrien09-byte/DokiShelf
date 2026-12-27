@@ -13,7 +13,7 @@
    const action=(a,text)=>'<button data-action="'+a+'" data-id="'+esc(id)+'">'+text+'</button>';
    popup.innerHTML='<strong translate="no">'+esc(m.title)+'</strong>'+
      (local?btn31('local',tr('Ouvrir','Open'),id)+(m.ready||m.running?action('launch',m.running?tr('Reprendre','Resume'):tr('Jouer','Play')):'')+(window.design45?.enabled()?toggle3(m,'fav',true)+toggle3(m,'wish',true):'')+(window.play40?.actions(m)||'')+localActions31(m):
-       btn31('info',tr('Ouvrir la fiche','Open details'),id)+action('catalog-download',label)+'<hr>'+['fav','wish','compare'].map(k=>toggle3(m,k,true)).join(''));
+       btn31('info',tr('Ouvrir la fiche','Open details'),id)+action('catalog-download',label)+'<hr>'+['fav','wish'].map(k=>toggle3(m,k,true)).join(''));
    if(local&&window.design45?.enabled()){
      popup.querySelectorAll('[data-p40=runtime],[data-cmd=manage],[data-cmd=frame],[data-cmd=routes],.percent40,[data-cmd=notebook]').forEach(el=>el.remove());
      const fav=popup.querySelector('[data-do=fav]');
